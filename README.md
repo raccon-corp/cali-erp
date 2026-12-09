@@ -25,5 +25,4 @@ Sistema integrado de gestão para a CALIMAN, centralizando as operações comerc
 **Ferramentas**
 
 - Bun (gerenciador de pacotes)
-- Drizzle ORM
 - ESLint
