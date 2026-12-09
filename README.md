@@ -1,61 +1,29 @@
-# LEP - 600
+# CALI-ERP
 
-Sistema para apontamento de produção, emissão de etiquetas de rastreabilidade e gestão de indicadores de produção.
+## Objetivo
 
-## Pré-requisitos
+Sistema integrado de gestão para a CALIMAN, centralizando as operações comerciais, financeiras e administrativas. O sistema controla produtos, estoque, vendas, compras, kits promocionais, movimentações financeiras e indicadores gerenciais, com todas as regras de negócio executadas dentro da própria aplicação web.
 
-### Node.js 22 LTS
+## Tecnologias
 
-Baixe e instale a versão **22 LTS** pelo site oficial: https://nodejs.org/
+**Front-end**
 
-Verifique a instalação:
+- React 19 + TypeScript
+- Vite (build e dev server)
+- TailwindCSS 4
+- shadcn/ui + Base UI (componentes de interface)
+- React Router (roteamento)
+- Zod (validação e schemas)
+- PWA via `vite-plugin-pwa`
 
-```bash
-node -v
-```
+**Back-end (Supabase)**
 
-A saída deve ser `v22.x`.
+- Banco de dados
+- File Storage
+- Autenticação
 
-O `npm` é instalado junto com o Node.js. Verifique:
+**Ferramentas**
 
-```bash
-npm -v
-```
-
-## Instalar dependências
-
-```bash
-npm install
-```
-
-## Rodar a aplicação
-
-### Desenvolvimento (Vite)
-
-```bash
-npm run dev
-```
-
-Acesse http://localhost:5173.
-
-### Produção (build + Fastify)
-
-```bash
-npm run build
-npm run server
-```
-
-Acesse https://localhost:3000. Requisições em HTTP são redirecionadas automaticamente para HTTPS.
-
-Variáveis de ambiente disponíveis:
-
-| Variável     | Padrão          | Descrição                                                        |
-| ------------ | --------------- | ---------------------------------------------------------------- |
-| `HTTPS_PORT` | `PORT` ou `3000`| Porta do servidor HTTPS                                          |
-| `HTTP_PORT`  | `80`            | Porta do servidor HTTP que redireciona para HTTPS                |
-| `CERTS_DIR`  | `./certs`       | Diretório contendo `cert.pem` e `key.pem`                        |
-
-> O certificado é autoassinado. Confie nele nas máquinas clientes para evitar
-> alertas do navegador e permitir a instalação da PWA. Em sistemas operacionais
-> que exigem privilégio para portas abaixo de `1024`, configure `HTTP_PORT` e/ou
-> `HTTPS_PORT` para portas alternativas.
+- Bun (gerenciador de pacotes)
+- Drizzle ORM
+- ESLint
