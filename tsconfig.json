@@ -28,10 +28,7 @@
     "erasableSyntaxOnly": true,
     "noFallthroughCasesInSwitch": true,
     "paths": {
-      "@/*": [
-        "./src/view/*",
-        "./src/*"
-      ],
+      "@/*": ["./src/*"],
     }
 
   },

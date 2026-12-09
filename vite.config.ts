@@ -91,15 +91,8 @@ export default defineConfig({
     outDir: ".vite"
   },
   resolve: {
-    alias: [
-      {
-        find: '@',
-        replacement: path.resolve(import.meta.dirname, './src/view'),
-      },
-      {
-        find: '@',
-        replacement: path.resolve(import.meta.dirname, './src'),
-      },
-    ],
+    alias: {
+      '@': path.resolve(import.meta.dirname, './src'),
+    },
   },
 })

@@ -6,7 +6,7 @@ import {
   type ResolvedTheme,
   type Theme,
   type ThemeContextValue,
-} from "@/hooks/use-theme"
+} from "@/view/hooks/use-theme"
 
 type ThemeProviderProps = {
   children: React.ReactNode

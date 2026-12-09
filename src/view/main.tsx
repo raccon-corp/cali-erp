@@ -1,14 +1,17 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { RouterProvider } from 'react-router-dom'
-import '@/global.css'
-import { router } from '@/router'
-import { ThemeProvider } from './components/theme-provider'
+import '@/view/global.css'
+import { router } from '@/view/router'
+import { ThemeProvider } from '@/view/components/theme-provider'
+import { AuthProvider } from '@/view/providers/auth-provider'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <ThemeProvider defaultTheme="system" storageKey="cali-erp-theme">
-      <RouterProvider router={router} />
+      <AuthProvider>
+        <RouterProvider router={router} />
+      </AuthProvider>
     </ThemeProvider>
   </StrictMode>,
 )

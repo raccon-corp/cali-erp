@@ -1,6 +1,5 @@
 # TODO
 
-- [] Criar diagrama ERD do banco de dados
-- [ ] Criar conta Supabase para o projeto
-- [ ] Configurar conexão do app com o Supabase
-- [ ]
+- [x] Criar diagrama ERD do banco de dados
+- [x] Criar conta Supabase para o projeto
+- [x] Configurar conexão do app com o Supabase

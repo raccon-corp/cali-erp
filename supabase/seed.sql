@@ -1,0 +1,2 @@
+-- Seed executado após as migrations em `supabase db reset`.
+-- Adicione dados de desenvolvimento aqui quando o schema começar a ser criado.

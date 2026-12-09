@@ -26,3 +26,26 @@ Sistema integrado de gestão para a CALIMAN, centralizando as operações comerc
 
 - Bun (gerenciador de pacotes)
 - ESLint
+
+## Configuração do ambiente
+
+1. Copie `.env.example` para `.env` e informe `VITE_SUPABASE_URL` e `VITE_SUPABASE_PUBLISHABLE_KEY`.
+2. Autentique o CLI do Supabase (necessário para link e geração de tipos):
+
+```bash
+bunx supabase login
+bunx supabase link --project-ref <project-ref>
+```
+
+3. Comandos úteis:
+
+```bash
+bunx supabase migration new <nome>  # cria uma nova migration
+bun run db:types   # gera src/infra/supabase/database.types.ts
+bun run db:push    # aplica migrations no projeto remoto
+bun run db:start   # sobe o Supabase local
+bun run db:stop    # para o Supabase local
+bun run db:reset   # recria o banco local
+```
+
+> A chave publishable é pública no bundle. A proteção dos dados depende das **RLS policies** habilitadas em cada tabela.
