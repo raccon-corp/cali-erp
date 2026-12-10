@@ -46,8 +46,8 @@ export function ProductFiltersBar({
   }
 
   return (
-    <div className="flex flex-wrap items-end gap-x-6 gap-y-4 bg-secondary/40 p-4 ring-1 ring-primary/10">
-      <Field className="min-w-56">
+    <div className="grid grid-cols-1 items-end gap-x-4 gap-y-4 bg-secondary/40 p-4 ring-1 ring-primary/10 sm:grid-cols-2 lg:grid-cols-4">
+      <Field className="sm:col-span-2 lg:col-span-1">
         <FieldLabel>Busca</FieldLabel>
         <Input
           value={filters.search}
@@ -56,7 +56,7 @@ export function ProductFiltersBar({
         />
       </Field>
 
-      <Field className="min-w-48">
+      <Field>
         <FieldLabel>Categoria</FieldLabel>
         <Select
           items={categoryItems}
@@ -81,7 +81,7 @@ export function ProductFiltersBar({
         </Select>
       </Field>
 
-      <Field className="min-w-40">
+      <Field>
         <FieldLabel>Status</FieldLabel>
         <Select
           items={STATUS_LABELS}

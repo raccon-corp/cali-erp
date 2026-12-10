@@ -3,7 +3,6 @@ import type { Category } from "@/schemas/products/category"
 import {
   Field,
   FieldError,
-  FieldGroup,
   FieldLabel,
 } from "@/view/components/ui/field"
 import { Input } from "@/view/components/ui/input"
@@ -51,7 +50,7 @@ export function GeneralFields({
   )
 
   return (
-    <FieldGroup>
+    <div className="grid grid-cols-1 gap-x-6 gap-y-5 md:grid-cols-2 lg:grid-cols-3">
       <Field data-invalid={Boolean(errors.code)}>
         <FieldLabel>Código</FieldLabel>
         <Input
@@ -63,7 +62,10 @@ export function GeneralFields({
         <FieldError>{errors.code}</FieldError>
       </Field>
 
-      <Field data-invalid={Boolean(errors.name)}>
+      <Field
+        data-invalid={Boolean(errors.name)}
+        className="md:col-span-2 lg:col-span-2"
+      >
         <FieldLabel>Nome</FieldLabel>
         <Input
           value={general.name}
@@ -133,7 +135,7 @@ export function GeneralFields({
         </Select>
       </Field>
 
-      <Field>
+      <Field className="col-span-full">
         <FieldLabel>Descrição</FieldLabel>
         <Textarea
           value={general.description}
@@ -142,13 +144,18 @@ export function GeneralFields({
         />
       </Field>
 
-      <Field orientation="horizontal">
-        <FieldLabel>Ativo</FieldLabel>
-        <Switch
-          checked={general.isActive}
-          onCheckedChange={(checked) => onFieldChange("isActive", checked)}
-        />
+      <Field
+        orientation="horizontal"
+        className="col-span-full justify-end"
+      >
+        <div className="flex items-center gap-3">
+          <FieldLabel>Ativo</FieldLabel>
+          <Switch
+            checked={general.isActive}
+            onCheckedChange={(checked) => onFieldChange("isActive", checked)}
+          />
+        </div>
       </Field>
-    </FieldGroup>
+    </div>
   )
 }
