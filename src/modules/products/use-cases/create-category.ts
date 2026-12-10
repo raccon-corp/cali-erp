@@ -1,0 +1,55 @@
+import { getSupabaseErrorMessage } from "@/infra/supabase/errors"
+import { Err, Ok, type Result } from "@/lib/result"
+import { ProductCategoriesRepository } from "@/modules/products/repositories/product-categories-repository"
+import {
+  categoryInputSchema,
+  type Category,
+  type CategoryInput,
+} from "@/schemas/products/category"
+
+export class CreateCategoryUseCase {
+  private readonly repository: ProductCategoriesRepository
+
+  constructor(
+    repository: ProductCategoriesRepository = new ProductCategoriesRepository(),
+  ) {
+    this.repository = repository
+  }
+
+  async execute(input: CategoryInput): Promise<Result<Category>> {
+    const parsed = categoryInputSchema.safeParse(input)
+
+    if (!parsed.success) {
+      return Err(parsed.error.issues[0]?.message ?? "Dados da categoria inválidos.")
+    }
+
+    const { parentId, name, description, isActive } = parsed.data
+
+    const existing = await this.repository.nameExists(parentId, name)
+
+    if (existing.error) {
+      return Err(getSupabaseErrorMessage(existing.error))
+    }
+
+    if (existing.data) {
+      return Err("Já existe uma categoria com este nome neste nível.")
+    }
+
+    const { data, error } = await this.repository.create({
+      parent_id: parentId,
+      name,
+      description: description ?? null,
+      is_active: isActive ?? true,
+    })
+
+    if (error) {
+      return Err(getSupabaseErrorMessage(error))
+    }
+
+    if (!data) {
+      return Err("Não foi possível criar a categoria.")
+    }
+
+    return Ok(data)
+  }
+}

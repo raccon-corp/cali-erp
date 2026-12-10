@@ -1,3 +1,5 @@
+import { Link, useLocation } from "react-router-dom"
+
 import {
   Collapsible,
   CollapsibleContent,
@@ -29,6 +31,11 @@ export function NavMain({
     }[]
   }[]
 }) {
+  const location = useLocation()
+  const pathname = location.pathname
+
+  const isActiveUrl = (url: string) => url !== "#" && pathname.startsWith(url)
+
   return (
     <SidebarGroup>
       <SidebarGroupLabel>Menu</SidebarGroupLabel>
@@ -39,7 +46,8 @@ export function NavMain({
               <SidebarMenuItem key={item.title}>
                 <SidebarMenuButton
                   tooltip={item.title}
-                  render={<a href={item.url} />}
+                  isActive={isActiveUrl(item.url)}
+                  render={<Link to={item.url} />}
                 >
                   {item.icon}
                   <span>{item.title}</span>
@@ -66,7 +74,10 @@ export function NavMain({
                 <SidebarMenuSub>
                   {item.items.map((subItem) => (
                     <SidebarMenuSubItem key={subItem.title}>
-                      <SidebarMenuSubButton render={<a href={subItem.url} />}>
+                      <SidebarMenuSubButton
+                        isActive={isActiveUrl(subItem.url)}
+                        render={<Link to={subItem.url} />}
+                      >
                         <span>{subItem.title}</span>
                       </SidebarMenuSubButton>
                     </SidebarMenuSubItem>

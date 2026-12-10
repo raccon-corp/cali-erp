@@ -23,7 +23,7 @@ const data = {
   navMain: [
     {
       title: "Produtos",
-      url: "#",
+      url: "/produtos",
       icon: <PackageIcon />,
     },
     {

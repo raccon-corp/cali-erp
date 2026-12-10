@@ -1,0 +1,113 @@
+import { getCurrentActor } from "@/infra/supabase/current-user"
+import { getSupabaseErrorMessage } from "@/infra/supabase/errors"
+import { Err, Ok, type Result } from "@/lib/result"
+import { ProductsRepository } from "@/modules/products/repositories/products-repository"
+import {
+  buildPriceHistoryEntry,
+  hasCostOrPrice,
+  toVariantInsert,
+} from "@/modules/products/use-cases/variant-mappers"
+import {
+  createProductInputSchema,
+  type CreateProductInput,
+} from "@/schemas/products/product"
+
+export class CreateProductUseCase {
+  private readonly repository: ProductsRepository
+
+  constructor(repository: ProductsRepository = new ProductsRepository()) {
+    this.repository = repository
+  }
+
+  async execute(input: CreateProductInput): Promise<Result<{ id: string }>> {
+    const parsed = createProductInputSchema.safeParse(input)
+
+    if (!parsed.success) {
+      return Err(parsed.error.issues[0]?.message ?? "Dados do produto inválidos.")
+    }
+
+    const product = parsed.data
+
+    const codeExists = await this.repository.codeExists(product.code)
+
+    if (codeExists.error) {
+      return Err(getSupabaseErrorMessage(codeExists.error))
+    }
+
+    if (codeExists.data) {
+      return Err("Já existe um produto com este código.")
+    }
+
+    for (const variant of product.variants) {
+      const skuExists = await this.repository.skuExists(variant.sku)
+
+      if (skuExists.error) {
+        return Err(getSupabaseErrorMessage(skuExists.error))
+      }
+
+      if (skuExists.data) {
+        return Err("Já existe uma variação com este SKU.")
+      }
+
+      if (variant.barcode) {
+        const barcodeExists = await this.repository.barcodeExists(
+          variant.barcode,
+        )
+
+        if (barcodeExists.error) {
+          return Err(getSupabaseErrorMessage(barcodeExists.error))
+        }
+
+        if (barcodeExists.data) {
+          return Err("Já existe uma variação com este código de barras.")
+        }
+      }
+    }
+
+    const actor = await getCurrentActor()
+
+    const { data, error } = await this.repository.create(
+      {
+        category_id: product.categoryId ?? null,
+        code: product.code,
+        name: product.name,
+        description: product.description ?? null,
+        brand: product.brand ?? null,
+        unit: product.unit,
+        is_active: product.isActive ?? true,
+        created_by: actor?.id ?? null,
+      },
+      product.variants.map(toVariantInsert),
+    )
+
+    if (error) {
+      return Err(getSupabaseErrorMessage(error))
+    }
+
+    if (!data) {
+      return Err("Não foi possível criar o produto.")
+    }
+
+    const variantIdBySku = new Map(
+      data.product_variants.map((variant) => [variant.sku, variant.id]),
+    )
+
+    for (const variant of product.variants) {
+      if (!hasCostOrPrice(variant)) {
+        continue
+      }
+
+      const variantId = variantIdBySku.get(variant.sku)
+
+      if (!variantId) {
+        continue
+      }
+
+      await this.repository.recordPriceHistory(
+        buildPriceHistoryEntry(variantId, variant, actor?.id ?? null),
+      )
+    }
+
+    return Ok({ id: data.id })
+  }
+}
