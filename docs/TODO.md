@@ -8,4 +8,4 @@
 - [ ] Definir local para hospedar a interface web.
 - [x] Mudar formato dos formulários para horizontal
 - [ ] Aplicar layout responsivo para uso em dispositimos mobile.
-- [ ] Reorganizar a estrutura de pastas do projeto.
+- [x] Reorganizar a estrutura de pastas do projeto.

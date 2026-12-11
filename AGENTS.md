@@ -25,10 +25,10 @@ Os requisitos do sistema estão definidos no documento: [CALI ERP - DOCUMENTO DE
 em arquivos utilizando o formato do hooks.
 - Sempre nomei os arquivos e pastas com o formato kebab-case. Execto os arquivos que são um compoenente do react.Esse devem seguir o formato CamelCase.
 - Sempre utilize os componentes do shadcn/ui para construir as interfaces. Utilize a skill /shadcn para executar os comandos necessários.
-- Para os componentes de paginas sempre utilize um arquivo index.tsx para cirar compoenete princial. O compenete deve ser exportado o nome da pagina no formato CamelCase. Ex.:
+- Para os componentes de paginas utilize um arquivo com o nome da pagina em kebab-case dentro da pasta `pages` do modulo (sem pasta propria nem `index.tsx`). O compenete deve ser exportado o nome da pagina no formato CamelCase. Ex.:
 ```ts
-//my-page/index.tsx
-export function MyPage(){}
+// src/modules/products/pages/products-list.tsx
+export function ProductsListPage(){}
 ```
 - A aplicação deve ser dividida em modules dentro da pasta [modules](./src/modules/<nome_do_modulo>).
 - As funções o que for referente a infra estrutura deve ficar em [infra](./src/infra)
