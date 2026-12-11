@@ -49,3 +49,34 @@ bun run db:reset   # recria o banco local
 ```
 
 > A chave publishable é pública no bundle. A proteção dos dados depende das **RLS policies** habilitadas em cada tabela.
+
+## Deploy
+
+O app é publicado como site estático. A URL base e a pasta de saída do build são
+controladas por `VITE_BASE` e `VITE_OUT_DIR` (padrões em [vite.config.ts](./vite.config.ts)).
+Ao gerar o build, o plugin `spa-fallback-404` copia `index.html` para `404.html`,
+garantindo que recarregamentos em rotas profundas funcionem no GitHub Pages.
+
+### Cloudflare Pages
+
+- Build command: `bun install --frozen-lockfile && bun run build`
+- Output directory: `dist`
+- Variáveis de ambiente:
+  - `VITE_BASE=/`
+  - `VITE_OUT_DIR=dist`
+  - `VITE_SUPABASE_URL`
+  - `VITE_SUPABASE_PUBLISHABLE_KEY`
+  - `VITE_SIGN_UP_ENABLED=false`
+- O arquivo [public/_redirects](./public/_redirects) faz o fallback das rotas do SPA.
+
+### GitHub Pages
+
+> Pages não funciona em repositório privado no plano gratuito (requer GitHub Pro/Team).
+
+- Defina `VITE_BASE=/<nome-do-repositorio>/` (ex.: `/cali-erp/`).
+- Publique via GitHub Actions com `upload-pages-artifact` apontando para a pasta de saída do build.
+- O `404.html` gerado no build cobre o fallback das rotas.
+
+Em qualquer host, cadastre a URL final do site em **Supabase → Authentication → URL Configuration** (Site URL e Redirect URLs).
+
+> Variáveis `VITE_*` são embutidas no bundle público — inclusive `VITE_SIGN_UP_TOKEN`. A proteção real do cadastro deve ser feita desativando novos usuários no Supabase após o cadastro inicial.

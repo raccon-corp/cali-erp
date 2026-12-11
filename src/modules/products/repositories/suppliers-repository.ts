@@ -5,8 +5,12 @@ import type { Tables } from "@/infra/supabase/database.types"
 import type { Supplier } from "@/schemas/products/product-supplier"
 
 type SupplierRow = Tables<"suppliers">
+type SupplierSummary = Pick<
+  SupplierRow,
+  "id" | "legal_name" | "trade_name" | "document" | "is_active"
+>
 
-function toSupplier(row: SupplierRow): Supplier {
+function toSupplier(row: SupplierSummary): Supplier {
   return {
     id: row.id,
     legalName: row.legal_name,

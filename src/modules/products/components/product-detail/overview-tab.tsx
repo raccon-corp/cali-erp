@@ -46,7 +46,7 @@ export function ProductOverviewTab({ product }: { product: ProductDetail }) {
   ).length
 
   const priceLabel =
-    minPrice == null
+    minPrice == null || maxPrice == null
       ? "—"
       : minPrice === maxPrice
         ? formatCurrency(minPrice)

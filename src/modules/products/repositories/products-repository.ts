@@ -271,7 +271,7 @@ export class ProductsRepository {
 
   async create(
     product: TablesInsert<"products">,
-    variants: TablesInsert<"product_variants">[],
+    variants: Omit<TablesInsert<"product_variants">, "product_id">[],
   ): Promise<{
     data: { id: string; product_variants: VariantRow[] } | null
     error: PostgrestError | null
