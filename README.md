@@ -54,20 +54,27 @@ bun run db:reset   # recria o banco local
 
 O app é publicado como site estático. A URL base e a pasta de saída do build são
 controladas por `VITE_BASE` e `VITE_OUT_DIR` (padrões em [vite.config.ts](./vite.config.ts)).
-Ao gerar o build, o plugin `spa-fallback-404` copia `index.html` para `404.html`,
-garantindo que recarregamentos em rotas profundas funcionem no GitHub Pages.
+O arquivo [wrangler.jsonc](./wrangler.jsonc) configura o Cloudflare para servir o
+SPA (`not_found_handling: single-page-application`). O plugin `spa-fallback-404`
+copia `index.html` para `404.html` apenas quando necessário (GitHub Pages).
 
-### Cloudflare Pages
+### Cloudflare (Workers com assets estáticos)
 
 - Build command: `bun install --frozen-lockfile && bun run build`
-- Output directory: `dist`
+- Deploy command: `npx wrangler deploy`
 - Variáveis de ambiente:
   - `VITE_BASE=/`
   - `VITE_OUT_DIR=dist`
   - `VITE_SUPABASE_URL`
   - `VITE_SUPABASE_PUBLISHABLE_KEY`
   - `VITE_SIGN_UP_ENABLED=false`
-- O arquivo [public/_redirects](./public/_redirects) faz o fallback das rotas do SPA.
+- O fallback das rotas do SPA vem do `wrangler.jsonc`; não use `_redirects` com regra para `/index.html` (o Cloudflare detecta loop e rejeita o deploy).
+
+### Cloudflare Pages (projetos antigos)
+
+- Build command: `bun install --frozen-lockfile && bun run build`
+- Output directory: `dist`
+- Sem `404.html` na raiz, o Pages serve `index.html` automaticamente para rotas do SPA.
 
 ### GitHub Pages
 
@@ -75,7 +82,7 @@ garantindo que recarregamentos em rotas profundas funcionem no GitHub Pages.
 
 - Defina `VITE_BASE=/<nome-do-repositorio>/` (ex.: `/cali-erp/`).
 - Publique via GitHub Actions com `upload-pages-artifact` apontando para a pasta de saída do build.
-- O `404.html` gerado no build cobre o fallback das rotas.
+- Com `VITE_BASE` diferente de `/`, o build gera o `404.html` que cobre o fallback das rotas.
 
 Em qualquer host, cadastre a URL final do site em **Supabase → Authentication → URL Configuration** (Site URL e Redirect URLs).
 

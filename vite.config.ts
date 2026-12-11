@@ -32,6 +32,13 @@ export default defineConfig(({ mode }) => {
   const base = env.VITE_BASE || '/'
   const outDir = env.VITE_OUT_DIR || '.vite'
 
+  // O Cloudflare serve o SPA nativamente (`not_found_handling` no wrangler) e
+  // um 404.html na raiz desativaria esse fallback. Só geramos o arquivo em
+  // hosts que dependem dele (GitHub Pages, que sempre usa base não raiz).
+  const generateSpa404 =
+    env.VITE_SPA_FALLBACK_404 === 'true' ||
+    (env.VITE_SPA_FALLBACK_404 !== 'false' && base !== '/')
+
   /** Resolve um caminho relativo ao app respeitando o `base` configurado. */
   const withBase = (pathname: string) => {
     const normalizedBase = base.endsWith('/') ? base : `${base}/`
@@ -116,7 +123,7 @@ export default defineConfig(({ mode }) => {
       }),
       babel({ presets: [reactCompilerPreset()] }),
       tailwindcss(),
-      spaFallback(outDir),
+      ...(generateSpa404 ? [spaFallback(outDir)] : []),
     ],
     server: {
       proxy: {
