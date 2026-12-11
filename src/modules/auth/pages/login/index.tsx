@@ -27,6 +27,7 @@ type LoginLocationState = {
   from?: {
     pathname?: string
   }
+  message?: string
 }
 
 export function Login() {
@@ -42,6 +43,8 @@ export function Login() {
 
   const from =
     (location.state as LoginLocationState | null)?.from?.pathname ?? "/"
+  const successMessage =
+    (location.state as LoginLocationState | null)?.message ?? null
 
   if (!loading && user) {
     return <Navigate to={from} replace />
@@ -101,6 +104,13 @@ export function Login() {
         <CardContent>
           <form onSubmit={handleSubmit} noValidate>
             <FieldGroup>
+              {successMessage && (
+                <Alert>
+                  <AlertTitle>Cadastro concluído</AlertTitle>
+                  <AlertDescription>{successMessage}</AlertDescription>
+                </Alert>
+              )}
+
               {formError && (
                 <Alert variant="destructive">
                   <AlertTitle>Falha ao entrar</AlertTitle>

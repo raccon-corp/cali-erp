@@ -39,6 +39,27 @@ export class AuthRepository {
     return { data: toAuthUser(data.user), error }
   }
 
+  async signUp(
+    email: string,
+    password: string,
+    firstName: string,
+    lastName: string,
+  ): Promise<AuthResult<AuthUser | null>> {
+    const { data, error } = await supabase.auth.signUp({
+      email,
+      password,
+      options: {
+        data: {
+          name: `${firstName} ${lastName}`.trim(),
+          given_name: firstName,
+          family_name: lastName,
+        },
+      },
+    })
+
+    return { data: toAuthUser(data.user), error }
+  }
+
   async signOut(): Promise<AuthResult<void>> {
     const { error } = await supabase.auth.signOut()
 

@@ -6,6 +6,11 @@ const envSchema = z.object({
   VITE_SUPABASE_PUBLISHABLE_KEY: z
     .string()
     .min(1, "VITE_SUPABASE_PUBLISHABLE_KEY não foi informada"),
+  VITE_SIGN_UP_ENABLED: z
+    .string()
+    .optional()
+    .transform((value) => value === "true"),
+  VITE_SIGN_UP_TOKEN: z.string().optional(),
 })
 
 const parsedEnv = envSchema.safeParse(import.meta.env)

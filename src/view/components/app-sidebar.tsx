@@ -28,17 +28,17 @@ const data = {
     },
     {
       title: "Preços",
-      url: "#",
+      url: "/precos",
       icon: <TagIcon />,
     },
     {
       title: "Estoque",
-      url: "#",
+      url: "/estoque",
       icon: <WarehouseIcon />,
     },
     {
       title: "Compras",
-      url: "#",
+      url: "/compras",
       icon: <ShoppingCartIcon />,
     },
   ],
