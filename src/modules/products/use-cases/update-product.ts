@@ -11,7 +11,7 @@ import {
 import {
   updateProductInputSchema,
   type UpdateProductInput,
-} from "@/schemas/products/product"
+} from "@/modules/products/schemas/product"
 
 export class UpdateProductUseCase {
   private readonly repository: ProductsRepository

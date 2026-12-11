@@ -5,7 +5,7 @@ import {
   linkSupplierInputSchema,
   type LinkSupplierInput,
   type ProductSupplierLink,
-} from "@/schemas/products/product-supplier"
+} from "@/modules/products/schemas/product-supplier"
 
 export class LinkProductSupplierUseCase {
   private readonly repository: ProductSuppliersRepository

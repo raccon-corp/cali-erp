@@ -3,7 +3,7 @@ import { z } from "zod"
 import { getSupabaseErrorMessage } from "@/infra/supabase/errors"
 import { Err, Ok, type Result } from "@/lib/result"
 import { ProductCategoriesRepository } from "@/modules/products/repositories/product-categories-repository"
-import { categoryInputSchema, type Category } from "@/schemas/products/category"
+import { categoryInputSchema, type Category } from "@/modules/products/schemas/category"
 
 const updateCategoryInputSchema = categoryInputSchema.extend({ id: z.string() })
 

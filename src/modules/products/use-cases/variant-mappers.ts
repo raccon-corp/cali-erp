@@ -2,7 +2,7 @@ import type {
   TablesInsert,
   TablesUpdate,
 } from "@/infra/supabase/database.types"
-import type { VariantInput } from "@/schemas/products/variant"
+import type { VariantInput } from "@/modules/products/schemas/variant"
 
 export function hasCostOrPrice(variant: VariantInput): boolean {
   return (

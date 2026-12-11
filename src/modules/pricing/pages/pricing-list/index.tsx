@@ -1,4 +1,4 @@
-import { PageHeader } from "@/view/components/page-header"
+import { PageHeader } from "@/components/page-header"
 
 export function PricingPage() {
   return (

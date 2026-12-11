@@ -7,7 +7,7 @@ import { ProductStatusBadge } from "@/modules/products/components/product-status
 import { buildHierarchicalCategories } from "@/modules/products/lib/category-tree"
 import { useCategories } from "@/modules/products/hooks/use-categories"
 import { useCategoryForm } from "@/modules/products/hooks/use-category-form"
-import type { Category } from "@/schemas/products/category"
+import type { Category } from "@/modules/products/schemas/category"
 import {
   AlertDialog,
   AlertDialogAction,
@@ -17,18 +17,18 @@ import {
   AlertDialogFooter,
   AlertDialogHeader,
   AlertDialogTitle,
-} from "@/view/components/ui/alert-dialog"
-import { Alert, AlertAction, AlertDescription, AlertTitle } from "@/view/components/ui/alert"
-import { Badge } from "@/view/components/ui/badge"
-import { Button } from "@/view/components/ui/button"
+} from "@/components/ui/alert-dialog"
+import { Alert, AlertAction, AlertDescription, AlertTitle } from "@/components/ui/alert"
+import { Badge } from "@/components/ui/badge"
+import { Button } from "@/components/ui/button"
 import {
   Empty,
   EmptyDescription,
   EmptyHeader,
   EmptyMedia,
   EmptyTitle,
-} from "@/view/components/ui/empty"
-import { Skeleton } from "@/view/components/ui/skeleton"
+} from "@/components/ui/empty"
+import { Skeleton } from "@/components/ui/skeleton"
 import {
   Table,
   TableBody,
@@ -36,8 +36,8 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@/view/components/ui/table"
-import { toast } from "@/view/components/ui/toast"
+} from "@/components/ui/table"
+import { toast } from "@/components/ui/toast"
 import { ArrowLeftIcon, FolderIcon, PencilIcon, Trash2Icon } from "lucide-react"
 
 export function CategoriesPage() {

@@ -1,9 +1,9 @@
 import * as React from "react"
 
 import { ListProductsUseCase } from "@/modules/products/use-cases/list-products"
-import type { ProductListItem } from "@/schemas/products/product"
-import type { ProductFilters } from "@/schemas/products/product-filters"
-import { useDebouncedValue } from "@/view/hooks/use-debounced-value"
+import type { ProductListItem } from "@/modules/products/schemas/product"
+import type { ProductFilters } from "@/modules/products/schemas/product-filters"
+import { useDebouncedValue } from "@/hooks/use-debounced-value"
 
 const DEFAULT_FILTERS: ProductFilters = {
   search: "",

@@ -6,7 +6,7 @@ import type {
   TablesInsert,
   TablesUpdate,
 } from "@/infra/supabase/database.types"
-import type { ProductImage } from "@/schemas/products/product-image"
+import type { ProductImage } from "@/modules/products/schemas/product-image"
 
 type ImageRow = Tables<"product_images">
 

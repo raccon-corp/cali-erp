@@ -8,8 +8,8 @@ import type {
   LinkSupplierInput,
   ProductSupplierLink,
   Supplier,
-} from "@/schemas/products/product-supplier"
-import type { Variant } from "@/schemas/products/variant"
+} from "@/modules/products/schemas/product-supplier"
+import type { Variant } from "@/modules/products/schemas/variant"
 import {
   AlertDialog,
   AlertDialogAction,
@@ -19,9 +19,9 @@ import {
   AlertDialogFooter,
   AlertDialogHeader,
   AlertDialogTitle,
-} from "@/view/components/ui/alert-dialog"
-import { Badge } from "@/view/components/ui/badge"
-import { Button } from "@/view/components/ui/button"
+} from "@/components/ui/alert-dialog"
+import { Badge } from "@/components/ui/badge"
+import { Button } from "@/components/ui/button"
 import {
   Dialog,
   DialogContent,
@@ -30,21 +30,21 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
-} from "@/view/components/ui/dialog"
+} from "@/components/ui/dialog"
 import {
   Empty,
   EmptyDescription,
   EmptyHeader,
   EmptyMedia,
   EmptyTitle,
-} from "@/view/components/ui/empty"
+} from "@/components/ui/empty"
 import {
   Field,
   FieldError,
   FieldGroup,
   FieldLabel,
-} from "@/view/components/ui/field"
-import { Input } from "@/view/components/ui/input"
+} from "@/components/ui/field"
+import { Input } from "@/components/ui/input"
 import {
   Select,
   SelectContent,
@@ -52,9 +52,9 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@/view/components/ui/select"
-import { Skeleton } from "@/view/components/ui/skeleton"
-import { Switch } from "@/view/components/ui/switch"
+} from "@/components/ui/select"
+import { Skeleton } from "@/components/ui/skeleton"
+import { Switch } from "@/components/ui/switch"
 import {
   Table,
   TableBody,
@@ -62,8 +62,8 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@/view/components/ui/table"
-import { toast } from "@/view/components/ui/toast"
+} from "@/components/ui/table"
+import { toast } from "@/components/ui/toast"
 import { StarIcon, Trash2Icon, TruckIcon } from "lucide-react"
 
 type ProductSuppliersTabProps = {

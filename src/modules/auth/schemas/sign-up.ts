@@ -1,7 +1,7 @@
 import { z } from "zod"
 
 import { resultSchema } from "@/lib/result"
-import { authUserSchema } from "@/schemas/auth/user"
+import { authUserSchema } from "@/modules/auth/schemas/user"
 
 export const signUpSchema = z
   .object({

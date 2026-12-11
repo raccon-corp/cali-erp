@@ -48,7 +48,7 @@ export function MyPage(){}
 
   const error: Result<never> = Err('mensagem de erro')
   ```
-- A tipagem dos DTOs usados nos use-cases devem serdefinidas como schemas do zod dentro da pasta [schemas](./src/schemas/). como os retornos devem sempre urilisar o `Result`. A criaçãos dos schemas devem utizar o utilitário `resultSchema` que empacota o DTO no padrão de tipagem do `Result`
+- A tipagem dos DTOs usados nos use-cases devem serdefinidas como schemas do zod dentro da pasta `schemas` de cada módulo (ex.: `src/modules/<nome_do_modulo>/schemas/`). como os retornos devem sempre urilisar o `Result`. A criaçãos dos schemas devem utizar o utilitário `resultSchema` que empacota o DTO no padrão de tipagem do `Result`
 
 ## Repositório
 

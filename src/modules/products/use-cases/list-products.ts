@@ -1,8 +1,8 @@
 import { getSupabaseErrorMessage } from "@/infra/supabase/errors"
 import { Err, Ok, type Result } from "@/lib/result"
 import { ProductsRepository } from "@/modules/products/repositories/products-repository"
-import { productFiltersSchema, type ProductFilters } from "@/schemas/products/product-filters"
-import type { ProductListResult } from "@/schemas/products/product"
+import { productFiltersSchema, type ProductFilters } from "@/modules/products/schemas/product-filters"
+import type { ProductListResult } from "@/modules/products/schemas/product"
 
 export class ListProductsUseCase {
   private readonly repository: ProductsRepository

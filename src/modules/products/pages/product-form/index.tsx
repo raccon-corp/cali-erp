@@ -4,16 +4,16 @@ import { GeneralFields } from "@/modules/products/components/product-form/genera
 import { VariantEditor } from "@/modules/products/components/product-form/variant-editor"
 import { useCategories } from "@/modules/products/hooks/use-categories"
 import { useProductForm } from "@/modules/products/hooks/use-product-form"
-import { Alert, AlertDescription, AlertTitle } from "@/view/components/ui/alert"
-import { Button } from "@/view/components/ui/button"
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
+import { Button } from "@/components/ui/button"
 import {
   Card,
   CardContent,
   CardHeader,
   CardTitle,
-} from "@/view/components/ui/card"
-import { Skeleton } from "@/view/components/ui/skeleton"
-import { toast } from "@/view/components/ui/toast"
+} from "@/components/ui/card"
+import { Skeleton } from "@/components/ui/skeleton"
+import { toast } from "@/components/ui/toast"
 import { ArrowLeftIcon } from "lucide-react"
 
 export function ProductFormPage() {

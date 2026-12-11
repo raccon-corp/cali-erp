@@ -1,7 +1,7 @@
 import * as React from "react"
 
 import { GetProductHistoryUseCase } from "@/modules/products/use-cases/get-product-history"
-import type { ProductHistoryEntry } from "@/schemas/products/product-history"
+import type { ProductHistoryEntry } from "@/modules/products/schemas/product-history"
 
 export function useProductHistory(productId: string | undefined) {
   const getProductHistoryUseCase = React.useMemo(

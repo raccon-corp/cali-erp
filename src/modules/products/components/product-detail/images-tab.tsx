@@ -1,7 +1,7 @@
 import * as React from "react"
 
 import { useProductImages } from "@/modules/products/hooks/use-product-images"
-import type { ProductImage } from "@/schemas/products/product-image"
+import type { ProductImage } from "@/modules/products/schemas/product-image"
 import {
   AlertDialog,
   AlertDialogAction,
@@ -11,18 +11,18 @@ import {
   AlertDialogFooter,
   AlertDialogHeader,
   AlertDialogTitle,
-} from "@/view/components/ui/alert-dialog"
-import { Badge } from "@/view/components/ui/badge"
-import { Button } from "@/view/components/ui/button"
+} from "@/components/ui/alert-dialog"
+import { Badge } from "@/components/ui/badge"
+import { Button } from "@/components/ui/button"
 import {
   Empty,
   EmptyDescription,
   EmptyHeader,
   EmptyMedia,
   EmptyTitle,
-} from "@/view/components/ui/empty"
-import { Skeleton } from "@/view/components/ui/skeleton"
-import { toast } from "@/view/components/ui/toast"
+} from "@/components/ui/empty"
+import { Skeleton } from "@/components/ui/skeleton"
+import { toast } from "@/components/ui/toast"
 import {
   ArrowDownIcon,
   ArrowUpIcon,

@@ -1,4 +1,4 @@
-import type { Category } from "@/schemas/products/category"
+import type { Category } from "@/modules/products/schemas/category"
 
 export type HierarchicalCategory = {
   category: Category

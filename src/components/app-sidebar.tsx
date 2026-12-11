@@ -3,15 +3,15 @@
 import * as React from "react"
 import { Link } from "react-router-dom"
 
-import { NavMain } from "@/view/components/nav-main"
-import { NavUser } from "@/view/components/nav-user"
+import { NavMain } from "@/components/nav-main"
+import { NavUser } from "@/components/nav-user"
 import {
   Sidebar,
   SidebarContent,
   SidebarFooter,
   SidebarHeader,
   SidebarRail,
-} from "@/view/components/ui/sidebar"
+} from "@/components/ui/sidebar"
 import {
   PackageIcon,
   ShoppingCartIcon,

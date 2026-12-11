@@ -1,15 +1,15 @@
 import { formatDateTime } from "@/lib/format"
 import { useProductHistory } from "@/modules/products/hooks/use-product-history"
-import type { ProductHistoryEntry } from "@/schemas/products/product-history"
-import { Badge } from "@/view/components/ui/badge"
+import type { ProductHistoryEntry } from "@/modules/products/schemas/product-history"
+import { Badge } from "@/components/ui/badge"
 import {
   Empty,
   EmptyDescription,
   EmptyHeader,
   EmptyMedia,
   EmptyTitle,
-} from "@/view/components/ui/empty"
-import { Skeleton } from "@/view/components/ui/skeleton"
+} from "@/components/ui/empty"
+import { Skeleton } from "@/components/ui/skeleton"
 import { HistoryIcon } from "lucide-react"
 
 type HistoryVariant = "primary" | "info" | "warning" | "success"

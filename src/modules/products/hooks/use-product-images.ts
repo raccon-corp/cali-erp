@@ -6,7 +6,7 @@ import { RemoveProductImageUseCase } from "@/modules/products/use-cases/remove-p
 import { ReorderProductImagesUseCase } from "@/modules/products/use-cases/reorder-product-images"
 import { SetPrimaryProductImageUseCase } from "@/modules/products/use-cases/set-primary-product-image"
 import { UploadProductImageUseCase } from "@/modules/products/use-cases/upload-product-image"
-import type { ProductImage } from "@/schemas/products/product-image"
+import type { ProductImage } from "@/modules/products/schemas/product-image"
 
 export function useProductImages(productId: string | undefined) {
   const getProductUseCase = React.useMemo(() => new GetProductUseCase(), [])

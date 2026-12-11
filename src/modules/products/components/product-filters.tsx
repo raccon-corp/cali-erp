@@ -1,7 +1,7 @@
-import type { Category } from "@/schemas/products/category"
-import type { ProductFilters } from "@/schemas/products/product-filters"
-import { Field, FieldLabel } from "@/view/components/ui/field"
-import { Input } from "@/view/components/ui/input"
+import type { Category } from "@/modules/products/schemas/category"
+import type { ProductFilters } from "@/modules/products/schemas/product-filters"
+import { Field, FieldLabel } from "@/components/ui/field"
+import { Input } from "@/components/ui/input"
 import {
   Select,
   SelectContent,
@@ -9,8 +9,8 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@/view/components/ui/select"
-import { Switch } from "@/view/components/ui/switch"
+} from "@/components/ui/select"
+import { Switch } from "@/components/ui/switch"
 
 const ALL_CATEGORIES = "__all__"
 

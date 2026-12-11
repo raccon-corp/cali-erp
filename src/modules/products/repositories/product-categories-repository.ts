@@ -6,7 +6,7 @@ import type {
   TablesInsert,
   TablesUpdate,
 } from "@/infra/supabase/database.types"
-import type { Category } from "@/schemas/products/category"
+import type { Category } from "@/modules/products/schemas/category"
 
 type CategoryRow = Tables<"product_categories">
 

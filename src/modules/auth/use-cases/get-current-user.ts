@@ -1,6 +1,6 @@
 import { Err, Ok, type Result } from "@/lib/result"
 import { AuthRepository } from "@/modules/auth/repositories/auth-repository"
-import type { AuthUser } from "@/schemas/auth/user"
+import type { AuthUser } from "@/modules/auth/schemas/user"
 
 export class GetCurrentUserUseCase {
   private readonly authRepository: AuthRepository

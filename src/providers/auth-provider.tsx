@@ -5,8 +5,8 @@ import { AuthRepository } from "@/modules/auth/repositories/auth-repository"
 import { GetCurrentUserUseCase } from "@/modules/auth/use-cases/get-current-user"
 import { SignInUseCase } from "@/modules/auth/use-cases/sign-in"
 import { SignOutUseCase } from "@/modules/auth/use-cases/sign-out"
-import type { SignInDto } from "@/schemas/auth/sign-in"
-import type { AuthUser } from "@/schemas/auth/user"
+import type { SignInDto } from "@/modules/auth/schemas/sign-in"
+import type { AuthUser } from "@/modules/auth/schemas/user"
 
 export type AuthContextValue = {
   user: AuthUser | null

@@ -3,8 +3,8 @@ import { AuthRepository } from "@/modules/auth/repositories/auth-repository"
 import {
   signInSchema,
   type SignInDto,
-} from "@/schemas/auth/sign-in"
-import type { AuthUser } from "@/schemas/auth/user"
+} from "@/modules/auth/schemas/sign-in"
+import type { AuthUser } from "@/modules/auth/schemas/user"
 
 export class SignInUseCase {
   private readonly authRepository: AuthRepository

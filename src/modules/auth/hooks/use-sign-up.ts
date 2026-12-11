@@ -6,7 +6,7 @@ import {
   ValidateSignUpAccessUseCase,
   type SignUpAccessStatus,
 } from "@/modules/auth/use-cases/validate-sign-up-access"
-import { signUpSchema, type SignUpDto } from "@/schemas/auth/sign-up"
+import { signUpSchema, type SignUpDto } from "@/modules/auth/schemas/sign-up"
 
 export type SignUpField = keyof SignUpDto
 

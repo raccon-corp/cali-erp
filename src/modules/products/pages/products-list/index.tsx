@@ -4,15 +4,15 @@ import { ProductFiltersBar } from "@/modules/products/components/product-filters
 import { ProductTable } from "@/modules/products/components/product-table"
 import { useCategories } from "@/modules/products/hooks/use-categories"
 import { useProducts } from "@/modules/products/hooks/use-products"
-import { Alert, AlertAction, AlertDescription, AlertTitle } from "@/view/components/ui/alert"
-import { Button } from "@/view/components/ui/button"
+import { Alert, AlertAction, AlertDescription, AlertTitle } from "@/components/ui/alert"
+import { Button } from "@/components/ui/button"
 import {
   Empty,
   EmptyDescription,
   EmptyHeader,
   EmptyMedia,
   EmptyTitle,
-} from "@/view/components/ui/empty"
+} from "@/components/ui/empty"
 import {
   Pagination,
   PaginationContent,
@@ -21,9 +21,9 @@ import {
   PaginationLink,
   PaginationNext,
   PaginationPrevious,
-} from "@/view/components/ui/pagination"
-import { PageHeader } from "@/view/components/page-header"
-import { Skeleton } from "@/view/components/ui/skeleton"
+} from "@/components/ui/pagination"
+import { PageHeader } from "@/components/page-header"
+import { Skeleton } from "@/components/ui/skeleton"
 import { PackageIcon } from "lucide-react"
 
 function getVisiblePages(

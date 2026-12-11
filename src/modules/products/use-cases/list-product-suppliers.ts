@@ -1,7 +1,7 @@
 import { getSupabaseErrorMessage } from "@/infra/supabase/errors"
 import { Err, Ok, type Result } from "@/lib/result"
 import { ProductSuppliersRepository } from "@/modules/products/repositories/product-suppliers-repository"
-import type { ProductSupplierLink } from "@/schemas/products/product-supplier"
+import type { ProductSupplierLink } from "@/modules/products/schemas/product-supplier"
 
 export class ListProductSuppliersUseCase {
   private readonly repository: ProductSuppliersRepository

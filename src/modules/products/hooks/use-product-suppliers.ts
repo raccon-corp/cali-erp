@@ -10,7 +10,7 @@ import type {
   LinkSupplierInput,
   ProductSupplierLink,
   Supplier,
-} from "@/schemas/products/product-supplier"
+} from "@/modules/products/schemas/product-supplier"
 
 export function useProductSuppliers(productId: string | undefined) {
   const listProductSuppliersUseCase = React.useMemo(

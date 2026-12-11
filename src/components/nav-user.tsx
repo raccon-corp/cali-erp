@@ -2,7 +2,7 @@ import {
   Avatar,
   AvatarFallback,
   AvatarImage,
-} from "@/view/components/ui/avatar"
+} from "@/components/ui/avatar"
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -11,15 +11,15 @@ import {
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from "@/view/components/ui/dropdown-menu"
+} from "@/components/ui/dropdown-menu"
 import {
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
   useSidebar,
-} from "@/view/components/ui/sidebar"
-import { useAuth } from "@/view/hooks/use-auth"
-import { useTheme, getNextTheme, type Theme } from "@/view/hooks/use-theme"
+} from "@/components/ui/sidebar"
+import { useAuth } from "@/hooks/use-auth"
+import { useTheme, getNextTheme, type Theme } from "@/hooks/use-theme"
 import {
   ChevronsUpDownIcon,
   SparklesIcon,

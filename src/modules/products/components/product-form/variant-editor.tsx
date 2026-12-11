@@ -1,7 +1,7 @@
 import * as React from "react"
 
 import type { MatrixRow, VariantDraft } from "@/modules/products/hooks/use-product-form"
-import { Button } from "@/view/components/ui/button"
+import { Button } from "@/components/ui/button"
 import {
   Dialog,
   DialogContent,
@@ -10,16 +10,16 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
-} from "@/view/components/ui/dialog"
+} from "@/components/ui/dialog"
 import {
   Field,
   FieldError,
   FieldGroup,
   FieldLabel,
-} from "@/view/components/ui/field"
-import { Input } from "@/view/components/ui/input"
-import { Switch } from "@/view/components/ui/switch"
-import { Textarea } from "@/view/components/ui/textarea"
+} from "@/components/ui/field"
+import { Input } from "@/components/ui/input"
+import { Switch } from "@/components/ui/switch"
+import { Textarea } from "@/components/ui/textarea"
 import { PlusIcon, SparklesIcon, Trash2Icon } from "lucide-react"
 
 type VariantEditorProps = {

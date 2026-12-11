@@ -3,7 +3,7 @@ import { formatCurrency, formatQuantity } from "@/lib/format"
 import { Err, Ok, type Result } from "@/lib/result"
 import { ProductHistoryRepository } from "@/modules/products/repositories/product-history-repository"
 import { ProductsRepository } from "@/modules/products/repositories/products-repository"
-import type { ProductHistoryEntry } from "@/schemas/products/product-history"
+import type { ProductHistoryEntry } from "@/modules/products/schemas/product-history"
 
 export class GetProductHistoryUseCase {
   private readonly historyRepository: ProductHistoryRepository

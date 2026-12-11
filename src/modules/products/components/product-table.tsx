@@ -2,7 +2,7 @@ import * as React from "react"
 
 import { formatCurrency, formatQuantity } from "@/lib/format"
 import { SetProductActiveUseCase } from "@/modules/products/use-cases/set-product-active"
-import type { ProductListItem } from "@/schemas/products/product"
+import type { ProductListItem } from "@/modules/products/schemas/product"
 import {
   AlertDialog,
   AlertDialogAction,
@@ -13,9 +13,9 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
   AlertDialogTrigger,
-} from "@/view/components/ui/alert-dialog"
-import { Badge } from "@/view/components/ui/badge"
-import { Button } from "@/view/components/ui/button"
+} from "@/components/ui/alert-dialog"
+import { Badge } from "@/components/ui/badge"
+import { Button } from "@/components/ui/button"
 import {
   Table,
   TableBody,
@@ -23,8 +23,8 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@/view/components/ui/table"
-import { toast } from "@/view/components/ui/toast"
+} from "@/components/ui/table"
+import { toast } from "@/components/ui/toast"
 import { EyeIcon, ImageIcon, PencilIcon, PowerIcon, PowerOffIcon } from "lucide-react"
 
 import { ProductStatusBadge } from "@/modules/products/components/product-status-badge"

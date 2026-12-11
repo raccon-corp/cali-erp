@@ -5,9 +5,9 @@ import { useCategoryForm } from "@/modules/products/hooks/use-category-form"
 import {
   categoryInputSchema,
   type Category,
-} from "@/schemas/products/category"
-import { Alert, AlertDescription, AlertTitle } from "@/view/components/ui/alert"
-import { Button } from "@/view/components/ui/button"
+} from "@/modules/products/schemas/category"
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
+import { Button } from "@/components/ui/button"
 import {
   Dialog,
   DialogContent,
@@ -15,14 +15,14 @@ import {
   DialogFooter,
   DialogHeader,
   DialogTitle,
-} from "@/view/components/ui/dialog"
+} from "@/components/ui/dialog"
 import {
   Field,
   FieldError,
   FieldGroup,
   FieldLabel,
-} from "@/view/components/ui/field"
-import { Input } from "@/view/components/ui/input"
+} from "@/components/ui/field"
+import { Input } from "@/components/ui/input"
 import {
   Select,
   SelectContent,
@@ -30,9 +30,9 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@/view/components/ui/select"
-import { Switch } from "@/view/components/ui/switch"
-import { Textarea } from "@/view/components/ui/textarea"
+} from "@/components/ui/select"
+import { Switch } from "@/components/ui/switch"
+import { Textarea } from "@/components/ui/textarea"
 
 const NO_PARENT = "__none__"
 

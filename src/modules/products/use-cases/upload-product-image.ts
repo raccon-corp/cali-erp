@@ -1,7 +1,7 @@
 import { getSupabaseErrorMessage } from "@/infra/supabase/errors"
 import { Err, Ok, type Result } from "@/lib/result"
 import { ProductImagesRepository } from "@/modules/products/repositories/product-images-repository"
-import type { ProductImage } from "@/schemas/products/product-image"
+import type { ProductImage } from "@/modules/products/schemas/product-image"
 
 const ALLOWED_TYPES = ["image/jpeg", "image/png", "image/webp"]
 const MAX_SIZE_BYTES = 5 * 1024 * 1024

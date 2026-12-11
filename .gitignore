@@ -29,3 +29,4 @@ dist-ssr
 certs
 dev-dist
 */*pass*
+.wrangler

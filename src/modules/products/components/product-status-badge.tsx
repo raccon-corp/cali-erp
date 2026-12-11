@@ -1,4 +1,4 @@
-import { Badge } from "@/view/components/ui/badge"
+import { Badge } from "@/components/ui/badge"
 
 export function ProductStatusBadge({ isActive }: { isActive: boolean }) {
   if (isActive) {

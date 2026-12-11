@@ -7,7 +7,7 @@ import {
   UpdateCategoryUseCase,
   type UpdateCategoryInput,
 } from "@/modules/products/use-cases/update-category"
-import type { Category, CategoryInput } from "@/schemas/products/category"
+import type { Category, CategoryInput } from "@/modules/products/schemas/category"
 
 export function useCategoryForm() {
   const createCategoryUseCase = React.useMemo(

@@ -9,9 +9,9 @@ import type {
 import type {
   ProductDetail,
   ProductListItem,
-} from "@/schemas/products/product"
-import type { ProductImage } from "@/schemas/products/product-image"
-import type { Variant } from "@/schemas/products/variant"
+} from "@/modules/products/schemas/product"
+import type { ProductImage } from "@/modules/products/schemas/product-image"
+import type { Variant } from "@/modules/products/schemas/variant"
 
 type ProductRow = Tables<"products">
 type VariantRow = Tables<"product_variants">

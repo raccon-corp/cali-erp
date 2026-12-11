@@ -3,7 +3,7 @@ import * as React from "react"
 import {
   AuthContext,
   type AuthContextValue,
-} from "@/view/providers/auth-provider"
+} from "@/providers/auth-provider"
 
 export function useAuth(): AuthContextValue {
   const context = React.useContext(AuthContext)

@@ -10,7 +10,7 @@ import {
 import {
   createProductInputSchema,
   type CreateProductInput,
-} from "@/schemas/products/product"
+} from "@/modules/products/schemas/product"
 
 export class CreateProductUseCase {
   private readonly repository: ProductsRepository

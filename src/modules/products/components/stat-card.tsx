@@ -2,7 +2,7 @@ import * as React from "react"
 
 import { cn } from "cn"
 
-import { Card, CardContent } from "@/view/components/ui/card"
+import { Card, CardContent } from "@/components/ui/card"
 
 export type StatCardTone = "primary" | "success" | "warning" | "info"
 

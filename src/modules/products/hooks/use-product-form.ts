@@ -12,7 +12,7 @@ import { UpdateProductUseCase } from "@/modules/products/use-cases/update-produc
 import {
   createProductInputSchema,
   updateProductInputSchema,
-} from "@/schemas/products/product"
+} from "@/modules/products/schemas/product"
 
 export type GeneralDraft = {
   code: string

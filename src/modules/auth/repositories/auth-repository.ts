@@ -1,7 +1,7 @@
 import type { AuthError, User } from "@supabase/supabase-js"
 
 import { supabase } from "@/infra/supabase/client"
-import type { AuthUser } from "@/schemas/auth/user"
+import type { AuthUser } from "@/modules/auth/schemas/user"
 
 export type AuthResult<Data> = {
   data: Data

@@ -14,8 +14,8 @@ import { ProductDetailPage } from "@/modules/products/pages/product-detail"
 import { ProductFormPage } from "@/modules/products/pages/product-form"
 import { ProductsPage } from "@/modules/products/pages/products-list"
 import { PurchasesPage } from "@/modules/purchases/pages/purchases-list"
-import { AppLayout } from "@/view/components/app-layout"
-import { ProtectedRoute } from "@/view/components/protected-route"
+import { AppLayout } from "@/components/app-layout"
+import { ProtectedRoute } from "@/components/protected-route"
 
 export const router = createBrowserRouter(
   createRoutesFromElements(

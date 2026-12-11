@@ -1,7 +1,7 @@
 import { formatCurrency, formatQuantity } from "@/lib/format"
 import { StatCard } from "@/modules/products/components/stat-card"
-import type { ProductDetail } from "@/schemas/products/product"
-import { Badge } from "@/view/components/ui/badge"
+import type { ProductDetail } from "@/modules/products/schemas/product"
+import { Badge } from "@/components/ui/badge"
 import {
   Table,
   TableBody,
@@ -9,7 +9,7 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@/view/components/ui/table"
+} from "@/components/ui/table"
 import {
   BoxesIcon,
   PackageIcon,

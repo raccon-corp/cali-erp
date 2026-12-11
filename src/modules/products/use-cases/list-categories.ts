@@ -1,7 +1,7 @@
 import { getSupabaseErrorMessage } from "@/infra/supabase/errors"
 import { Err, Ok, type Result } from "@/lib/result"
 import { ProductCategoriesRepository } from "@/modules/products/repositories/product-categories-repository"
-import type { Category } from "@/schemas/products/category"
+import type { Category } from "@/modules/products/schemas/category"
 
 export class ListCategoriesUseCase {
   private readonly repository: ProductCategoriesRepository

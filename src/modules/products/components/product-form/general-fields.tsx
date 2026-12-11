@@ -1,11 +1,11 @@
 import type { GeneralDraft } from "@/modules/products/hooks/use-product-form"
-import type { Category } from "@/schemas/products/category"
+import type { Category } from "@/modules/products/schemas/category"
 import {
   Field,
   FieldError,
   FieldLabel,
-} from "@/view/components/ui/field"
-import { Input } from "@/view/components/ui/input"
+} from "@/components/ui/field"
+import { Input } from "@/components/ui/input"
 import {
   Select,
   SelectContent,
@@ -13,9 +13,9 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@/view/components/ui/select"
-import { Switch } from "@/view/components/ui/switch"
-import { Textarea } from "@/view/components/ui/textarea"
+} from "@/components/ui/select"
+import { Switch } from "@/components/ui/switch"
+import { Textarea } from "@/components/ui/textarea"
 
 const NO_CATEGORY = "__none__"
 

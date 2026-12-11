@@ -19,19 +19,19 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
   AlertDialogTrigger,
-} from "@/view/components/ui/alert-dialog"
-import { Alert, AlertAction, AlertDescription, AlertTitle } from "@/view/components/ui/alert"
-import { Button } from "@/view/components/ui/button"
+} from "@/components/ui/alert-dialog"
+import { Alert, AlertAction, AlertDescription, AlertTitle } from "@/components/ui/alert"
+import { Button } from "@/components/ui/button"
 import {
   Empty,
   EmptyDescription,
   EmptyHeader,
   EmptyMedia,
   EmptyTitle,
-} from "@/view/components/ui/empty"
-import { Skeleton } from "@/view/components/ui/skeleton"
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/view/components/ui/tabs"
-import { toast } from "@/view/components/ui/toast"
+} from "@/components/ui/empty"
+import { Skeleton } from "@/components/ui/skeleton"
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import { toast } from "@/components/ui/toast"
 import {
   ArrowLeftIcon,
   ImageIcon,

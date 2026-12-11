@@ -1,7 +1,7 @@
 import * as React from "react"
 
 import { ListCategoriesUseCase } from "@/modules/products/use-cases/list-categories"
-import type { Category } from "@/schemas/products/category"
+import type { Category } from "@/modules/products/schemas/category"
 
 export function useCategories() {
   const listCategoriesUseCase = React.useMemo(

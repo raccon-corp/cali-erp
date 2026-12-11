@@ -1,9 +1,9 @@
 import { z } from "zod"
 
 import { resultSchema } from "@/lib/result"
-import { productImageSchema } from "@/schemas/products/product-image"
-import { productSupplierLinkSchema } from "@/schemas/products/product-supplier"
-import { variantInputSchema, variantSchema } from "@/schemas/products/variant"
+import { productImageSchema } from "@/modules/products/schemas/product-image"
+import { productSupplierLinkSchema } from "@/modules/products/schemas/product-supplier"
+import { variantInputSchema, variantSchema } from "@/modules/products/schemas/variant"
 
 export const productListItemSchema = z.object({
   id: z.string(),

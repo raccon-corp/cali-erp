@@ -2,7 +2,7 @@ import type { PostgrestError } from "@supabase/supabase-js"
 
 import { supabase } from "@/infra/supabase/client"
 import type { Tables } from "@/infra/supabase/database.types"
-import type { Supplier } from "@/schemas/products/product-supplier"
+import type { Supplier } from "@/modules/products/schemas/product-supplier"
 
 type SupplierRow = Tables<"suppliers">
 type SupplierSummary = Pick<

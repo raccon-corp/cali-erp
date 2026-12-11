@@ -1,10 +1,10 @@
 import { Outlet } from "react-router-dom"
-import { AppSidebar } from "@/view/components/app-sidebar"
+import { AppSidebar } from "@/components/app-sidebar"
 import {
   SidebarInset,
   SidebarProvider,
   SidebarTrigger,
-} from "@/view/components/ui/sidebar"
+} from "@/components/ui/sidebar"
 
 export function AppLayout() {
   return (

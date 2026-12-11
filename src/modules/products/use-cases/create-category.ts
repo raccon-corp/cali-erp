@@ -5,7 +5,7 @@ import {
   categoryInputSchema,
   type Category,
   type CategoryInput,
-} from "@/schemas/products/category"
+} from "@/modules/products/schemas/category"
 
 export class CreateCategoryUseCase {
   private readonly repository: ProductCategoriesRepository

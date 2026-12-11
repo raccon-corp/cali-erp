@@ -2,7 +2,7 @@ import { getSupabaseErrorMessage } from "@/infra/supabase/errors"
 import { Err, Ok, type Result } from "@/lib/result"
 import { ProductsRepository } from "@/modules/products/repositories/products-repository"
 import { ProductSuppliersRepository } from "@/modules/products/repositories/product-suppliers-repository"
-import type { ProductDetail } from "@/schemas/products/product"
+import type { ProductDetail } from "@/modules/products/schemas/product"
 
 export class GetProductUseCase {
   private readonly repository: ProductsRepository
