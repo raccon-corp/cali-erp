@@ -1,7 +1,10 @@
 import * as React from "react"
 
 import { formatCurrency } from "@/lib/format"
-import { parseDecimalInput } from "@/lib/parse-decimal"
+import {
+  parseDecimalInputStrict,
+  parseIntegerInputStrict,
+} from "@/lib/parse-decimal"
 import type { Result } from "@/lib/result"
 import { useProductSuppliers } from "@/modules/products/hooks/use-product-suppliers"
 import type {
@@ -22,6 +25,7 @@ import {
 } from "@/components/ui/alert-dialog"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
+import { CurrencyInput } from "@/components/ui/currency-input"
 import {
   Dialog,
   DialogContent,
@@ -45,6 +49,7 @@ import {
   FieldLabel,
 } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
+import { IntegerInput } from "@/components/ui/integer-input"
 import {
   Select,
   SelectContent,
@@ -124,6 +129,24 @@ function LinkSupplierDialog({
   }
 
   const handleSubmit = async () => {
+    const hasLastCost = lastCost.trim().length > 0
+    const parsedLastCost = hasLastCost
+      ? parseDecimalInputStrict(lastCost)
+      : null
+
+    const hasLeadTime = leadTimeDays.trim().length > 0
+    const parsedLeadTime = hasLeadTime
+      ? parseIntegerInputStrict(leadTimeDays)
+      : null
+
+    if (
+      (hasLastCost && parsedLastCost === null) ||
+      (hasLeadTime && parsedLeadTime === null)
+    ) {
+      setError("Informe apenas valores numéricos válidos.")
+      return
+    }
+
     setPending(true)
     setError(null)
 
@@ -131,10 +154,8 @@ function LinkSupplierDialog({
       variantId,
       supplierId,
       supplierSku: supplierSku.trim() || null,
-      lastCost: lastCost.trim() ? parseDecimalInput(lastCost) : null,
-      leadTimeDays: leadTimeDays.trim()
-        ? Number.parseInt(leadTimeDays, 10)
-        : null,
+      lastCost: parsedLastCost,
+      leadTimeDays: parsedLeadTime,
       isPreferred,
     })
 
@@ -222,20 +243,18 @@ function LinkSupplierDialog({
 
           <Field>
             <FieldLabel>Último custo</FieldLabel>
-            <Input
-              inputMode="decimal"
+            <CurrencyInput
               value={lastCost}
-              onChange={(event) => setLastCost(event.target.value)}
+              onValueChange={setLastCost}
               placeholder="0,00"
             />
           </Field>
 
           <Field>
             <FieldLabel>Lead time (dias)</FieldLabel>
-            <Input
-              inputMode="numeric"
+            <IntegerInput
               value={leadTimeDays}
-              onChange={(event) => setLeadTimeDays(event.target.value)}
+              onValueChange={setLeadTimeDays}
               placeholder="0"
             />
           </Field>

@@ -38,23 +38,31 @@ export const variantInputSchema = z
     model: z.string().nullable().optional(),
     purchaseCost: z
       .number()
+      .finite("Informe um valor numérico válido.")
       .nonnegative("O custo de compra não pode ser negativo."),
     additionalCost: z
       .number()
+      .finite("Informe um valor numérico válido.")
       .nonnegative("O custo adicional não pode ser negativo."),
     salePrice: z
       .number()
+      .finite("Informe um valor numérico válido.")
       .nonnegative("O preço de venda não pode ser negativo."),
     minPrice: z
       .number()
+      .finite("Informe um valor numérico válido.")
       .nonnegative("O preço mínimo não pode ser negativo."),
     minStock: z
       .number()
+      .int("O estoque mínimo deve ser um número inteiro.")
+      .finite("Informe um valor numérico válido.")
       .nonnegative("O estoque mínimo não pode ser negativo."),
     maxStock: z
       .number()
+      .int("O estoque máximo deve ser um número inteiro.")
+      .finite("Informe um valor numérico válido.")
       .nonnegative("O estoque máximo não pode ser negativo."),
-    weightKg: z.number().nullable().optional(),
+    weightKg: z.number().finite("Informe um valor numérico válido.").nullable().optional(),
     isActive: z.boolean().optional(),
   })
   .superRefine((data, ctx) => {

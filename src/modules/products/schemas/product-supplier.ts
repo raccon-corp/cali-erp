@@ -20,8 +20,19 @@ export const linkSupplierInputSchema = z.object({
   variantId: z.string(),
   supplierId: z.string(),
   supplierSku: z.string().nullable().optional(),
-  lastCost: z.number().nullable().optional(),
-  leadTimeDays: z.number().nullable().optional(),
+  lastCost: z
+    .number()
+    .finite("Informe um valor numérico válido.")
+    .nonnegative("O último custo não pode ser negativo.")
+    .nullable()
+    .optional(),
+  leadTimeDays: z
+    .number()
+    .int("O lead time deve ser um número inteiro de dias.")
+    .finite("Informe um valor numérico válido.")
+    .nonnegative("O lead time não pode ser negativo.")
+    .nullable()
+    .optional(),
   isPreferred: z.boolean().optional(),
 })
 

@@ -2,6 +2,8 @@ import * as React from "react"
 
 import type { MatrixRow, VariantDraft } from "@/modules/products/hooks/use-product-form"
 import { Button } from "@/components/ui/button"
+import { CurrencyInput } from "@/components/ui/currency-input"
+import { DecimalInput } from "@/components/ui/decimal-input"
 import {
   Dialog,
   DialogContent,
@@ -18,6 +20,7 @@ import {
   FieldLabel,
 } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
+import { IntegerInput } from "@/components/ui/integer-input"
 import { Switch } from "@/components/ui/switch"
 import { Textarea } from "@/components/ui/textarea"
 import { PlusIcon, SparklesIcon, Trash2Icon } from "lucide-react"
@@ -164,13 +167,10 @@ function VariantRow({
 
         <Field data-invalid={Boolean(fieldError("purchaseCost"))}>
           <FieldLabel>Custo de compra</FieldLabel>
-          <Input
-            inputMode="decimal"
+          <CurrencyInput
             value={variant.purchaseCost}
-            onChange={(event) =>
-              onUpdateVariant(variant.clientId, {
-                purchaseCost: event.target.value,
-              })
+            onValueChange={(value) =>
+              onUpdateVariant(variant.clientId, { purchaseCost: value })
             }
             placeholder="0,00"
             aria-invalid={Boolean(fieldError("purchaseCost"))}
@@ -180,13 +180,10 @@ function VariantRow({
 
         <Field data-invalid={Boolean(fieldError("additionalCost"))}>
           <FieldLabel>Custo adicional</FieldLabel>
-          <Input
-            inputMode="decimal"
+          <CurrencyInput
             value={variant.additionalCost}
-            onChange={(event) =>
-              onUpdateVariant(variant.clientId, {
-                additionalCost: event.target.value,
-              })
+            onValueChange={(value) =>
+              onUpdateVariant(variant.clientId, { additionalCost: value })
             }
             placeholder="0,00"
             aria-invalid={Boolean(fieldError("additionalCost"))}
@@ -196,13 +193,10 @@ function VariantRow({
 
         <Field data-invalid={Boolean(fieldError("salePrice"))}>
           <FieldLabel>Preço de venda</FieldLabel>
-          <Input
-            inputMode="decimal"
+          <CurrencyInput
             value={variant.salePrice}
-            onChange={(event) =>
-              onUpdateVariant(variant.clientId, {
-                salePrice: event.target.value,
-              })
+            onValueChange={(value) =>
+              onUpdateVariant(variant.clientId, { salePrice: value })
             }
             placeholder="0,00"
             aria-invalid={Boolean(fieldError("salePrice"))}
@@ -212,13 +206,10 @@ function VariantRow({
 
         <Field data-invalid={Boolean(fieldError("minPrice"))}>
           <FieldLabel>Preço mínimo</FieldLabel>
-          <Input
-            inputMode="decimal"
+          <CurrencyInput
             value={variant.minPrice}
-            onChange={(event) =>
-              onUpdateVariant(variant.clientId, {
-                minPrice: event.target.value,
-              })
+            onValueChange={(value) =>
+              onUpdateVariant(variant.clientId, { minPrice: value })
             }
             placeholder="0,00"
             aria-invalid={Boolean(fieldError("minPrice"))}
@@ -228,13 +219,10 @@ function VariantRow({
 
         <Field data-invalid={Boolean(fieldError("minStock"))}>
           <FieldLabel>Estoque mínimo</FieldLabel>
-          <Input
-            inputMode="numeric"
+          <IntegerInput
             value={variant.minStock}
-            onChange={(event) =>
-              onUpdateVariant(variant.clientId, {
-                minStock: event.target.value,
-              })
+            onValueChange={(value) =>
+              onUpdateVariant(variant.clientId, { minStock: value })
             }
             placeholder="0"
             aria-invalid={Boolean(fieldError("minStock"))}
@@ -244,13 +232,10 @@ function VariantRow({
 
         <Field data-invalid={Boolean(fieldError("maxStock"))}>
           <FieldLabel>Estoque máximo</FieldLabel>
-          <Input
-            inputMode="numeric"
+          <IntegerInput
             value={variant.maxStock}
-            onChange={(event) =>
-              onUpdateVariant(variant.clientId, {
-                maxStock: event.target.value,
-              })
+            onValueChange={(value) =>
+              onUpdateVariant(variant.clientId, { maxStock: value })
             }
             placeholder="0"
             aria-invalid={Boolean(fieldError("maxStock"))}
@@ -260,15 +245,13 @@ function VariantRow({
 
         <Field>
           <FieldLabel>Peso (kg)</FieldLabel>
-          <Input
-            inputMode="decimal"
+          <DecimalInput
             value={variant.weightKg}
-            onChange={(event) =>
-              onUpdateVariant(variant.clientId, {
-                weightKg: event.target.value,
-              })
+            onValueChange={(value) =>
+              onUpdateVariant(variant.clientId, { weightKg: value })
             }
             placeholder="0,000"
+            maxDecimals={3}
           />
         </Field>
 

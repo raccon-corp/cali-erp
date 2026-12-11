@@ -3,7 +3,13 @@ import * as React from "react"
 import { z } from "zod"
 
 import { Err, Ok, type Result } from "@/lib/result"
-import { formatDecimalInput, parseDecimalInput } from "@/lib/parse-decimal"
+import {
+  formatCurrencyInput,
+  formatDecimalInput,
+  formatIntegerInput,
+  parseDecimalInputStrict,
+  parseIntegerInputStrict,
+} from "@/lib/parse-decimal"
 import { CreateProductUseCase } from "@/modules/products/use-cases/create-product"
 import { GenerateBarcodeUseCase } from "@/modules/products/use-cases/generate-barcode"
 import { GenerateSkuUseCase } from "@/modules/products/use-cases/generate-sku"
@@ -135,12 +141,12 @@ export function useProductForm(productId?: string) {
           color: variant.color ?? "",
           size: variant.size ?? "",
           model: variant.model ?? "",
-          purchaseCost: formatDecimalInput(variant.purchaseCost),
-          additionalCost: formatDecimalInput(variant.additionalCost),
-          salePrice: formatDecimalInput(variant.salePrice),
-          minPrice: formatDecimalInput(variant.minPrice),
-          minStock: formatDecimalInput(variant.minStock),
-          maxStock: formatDecimalInput(variant.maxStock),
+          purchaseCost: formatCurrencyInput(variant.purchaseCost),
+          additionalCost: formatCurrencyInput(variant.additionalCost),
+          salePrice: formatCurrencyInput(variant.salePrice),
+          minPrice: formatCurrencyInput(variant.minPrice),
+          minStock: formatIntegerInput(variant.minStock),
+          maxStock: formatIntegerInput(variant.maxStock),
           weightKg:
             variant.weightKg != null ? formatDecimalInput(variant.weightKg) : "",
           isActive: variant.isActive,
@@ -190,6 +196,22 @@ export function useProductForm(productId?: string) {
           variant.clientId === clientId ? { ...variant, ...patch } : variant,
         ),
       )
+
+      setFieldErrors((prev) => {
+        const next = { ...prev }
+        let changed = false
+
+        for (const field of Object.keys(patch)) {
+          const key = `variant:${clientId}:${field}`
+
+          if (key in next) {
+            delete next[key]
+            changed = true
+          }
+        }
+
+        return changed ? next : prev
+      })
     },
     [],
   )
@@ -303,6 +325,32 @@ export function useProductForm(productId?: string) {
     setFieldErrors({})
     setFormError(null)
 
+    const numericErrors: Record<string, string> = {}
+
+    const readDecimal = (clientId: string, field: string, rawValue: string) => {
+      const parsed = parseDecimalInputStrict(rawValue)
+
+      if (parsed === null) {
+        numericErrors[`variant:${clientId}:${field}`] =
+          "Informe um valor numérico válido."
+        return 0
+      }
+
+      return parsed
+    }
+
+    const readInteger = (clientId: string, field: string, rawValue: string) => {
+      const parsed = parseIntegerInputStrict(rawValue)
+
+      if (parsed === null) {
+        numericErrors[`variant:${clientId}:${field}`] =
+          "Informe um número inteiro válido."
+        return 0
+      }
+
+      return parsed
+    }
+
     const inputVariants = variants.map((variant) => ({
       id: variant.id,
       sku: variant.sku.trim(),
@@ -310,13 +358,23 @@ export function useProductForm(productId?: string) {
       color: variant.color.trim() || null,
       size: variant.size.trim() || null,
       model: variant.model.trim() || null,
-      purchaseCost: parseDecimalInput(variant.purchaseCost),
-      additionalCost: parseDecimalInput(variant.additionalCost),
-      salePrice: parseDecimalInput(variant.salePrice),
-      minPrice: parseDecimalInput(variant.minPrice),
-      minStock: parseDecimalInput(variant.minStock),
-      maxStock: parseDecimalInput(variant.maxStock),
-      weightKg: variant.weightKg.trim() ? parseDecimalInput(variant.weightKg) : null,
+      purchaseCost: readDecimal(
+        variant.clientId,
+        "purchaseCost",
+        variant.purchaseCost,
+      ),
+      additionalCost: readDecimal(
+        variant.clientId,
+        "additionalCost",
+        variant.additionalCost,
+      ),
+      salePrice: readDecimal(variant.clientId, "salePrice", variant.salePrice),
+      minPrice: readDecimal(variant.clientId, "minPrice", variant.minPrice),
+      minStock: readInteger(variant.clientId, "minStock", variant.minStock),
+      maxStock: readInteger(variant.clientId, "maxStock", variant.maxStock),
+      weightKg: variant.weightKg.trim()
+        ? readDecimal(variant.clientId, "weightKg", variant.weightKg)
+        : null,
       isActive: variant.isActive,
     }))
 
@@ -358,6 +416,10 @@ export function useProductForm(productId?: string) {
       setFormError(message)
       setSubmitting(false)
       return Err(message)
+    }
+
+    if (Object.keys(numericErrors).length > 0) {
+      return fail(numericErrors, "Corrija os valores numéricos inválidos.")
     }
 
     if (productId) {
