@@ -62,9 +62,9 @@ copia `index.html` para `404.html` apenas quando necessário (GitHub Pages).
 
 - Build command: `bun install --frozen-lockfile && bun run build`
 - Deploy command: `npx wrangler deploy`
+- Output do build: `dist` (padrão)
 - Variáveis de ambiente:
   - `VITE_BASE=/`
-  - `VITE_OUT_DIR=dist`
   - `VITE_SUPABASE_URL`
   - `VITE_SUPABASE_PUBLISHABLE_KEY`
   - `VITE_SIGN_UP_ENABLED=false`

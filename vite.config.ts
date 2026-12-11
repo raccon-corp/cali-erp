@@ -30,7 +30,7 @@ export default defineConfig(({ mode }) => {
 
   // `base` e `outDir` variam por host (ex.: GitHub Pages usa `/cali-erp/`).
   const base = env.VITE_BASE || '/'
-  const outDir = env.VITE_OUT_DIR || '.vite'
+  const outDir = env.VITE_OUT_DIR || 'dist'
 
   // O Cloudflare serve o SPA nativamente (`not_found_handling` no wrangler) e
   // um 404.html na raiz desativaria esse fallback. Só geramos o arquivo em
