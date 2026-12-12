@@ -4,7 +4,7 @@ import { Err, Ok, type Result } from "@/lib/result"
 import { ProductsRepository } from "@/modules/products/repositories/products-repository"
 import {
   buildPriceHistoryEntry,
-  hasCostOrPrice,
+  hasCost,
   toVariantInsert,
 } from "@/modules/products/use-cases/variant-mappers"
 import {
@@ -93,7 +93,7 @@ export class CreateProductUseCase {
     )
 
     for (const variant of product.variants) {
-      if (!hasCostOrPrice(variant)) {
+      if (!hasCost(variant)) {
         continue
       }
 
@@ -104,7 +104,21 @@ export class CreateProductUseCase {
       }
 
       await this.repository.recordPriceHistory(
-        buildPriceHistoryEntry(variantId, variant, actor?.id ?? null),
+        buildPriceHistoryEntry(
+          variantId,
+          {
+            purchaseCost: variant.purchaseCost,
+            additionalCost: variant.additionalCost,
+            salePrice: 0,
+            minPrice: 0,
+            taxRate: 0,
+            marginPercent: 0,
+            markupPercent: 0,
+            suggestedPrice: 0,
+            pricingMode: "margin",
+          },
+          actor?.id ?? null,
+        ),
       )
     }
 

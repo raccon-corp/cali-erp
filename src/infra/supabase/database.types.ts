@@ -88,6 +88,7 @@ export type Database = {
       price_adjustments: {
         Row: {
           applied_by: string
+          calculation_mode: Database["public"]["Enums"]["price_adjustment_calculation"]
           category_id: string | null
           created_at: string
           description: string
@@ -100,6 +101,7 @@ export type Database = {
         ComputedFields: never
         Insert: {
           applied_by: string
+          calculation_mode?: Database["public"]["Enums"]["price_adjustment_calculation"]
           category_id?: string | null
           created_at?: string
           description: string
@@ -111,6 +113,7 @@ export type Database = {
         }
         Update: {
           applied_by?: string
+          calculation_mode?: Database["public"]["Enums"]["price_adjustment_calculation"]
           category_id?: string | null
           created_at?: string
           description?: string
@@ -126,6 +129,70 @@ export type Database = {
             columns: ["category_id"]
             isOneToOne: false
             referencedRelation: "product_categories"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      payment_methods: {
+        Row: {
+          created_at: string
+          fee_percent: number
+          id: string
+          is_active: boolean
+          max_installments: number
+          name: string
+          sort_order: number
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          fee_percent?: number
+          id?: string
+          is_active?: boolean
+          max_installments?: number
+          name: string
+          sort_order?: number
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          fee_percent?: number
+          id?: string
+          is_active?: boolean
+          max_installments?: number
+          name?: string
+          sort_order?: number
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      pricing_settings: {
+        Row: {
+          id: boolean
+          min_margin_percent: number
+          updated_at: string
+          updated_by: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          id?: boolean
+          min_margin_percent?: number
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Update: {
+          id?: boolean
+          min_margin_percent?: number
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "pricing_settings_updated_by_fkey"
+            columns: ["updated_by"]
+            isOneToOne: false
+            referencedRelation: "users"
             referencedColumns: ["id"]
           },
         ]
@@ -226,6 +293,7 @@ export type Database = {
           markup_percent: number
           min_price: number
           price_adjustment_id: string | null
+          pricing_mode: Database["public"]["Enums"]["pricing_mode"]
           purchase_cost: number
           sale_price: number
           source: string
@@ -244,6 +312,7 @@ export type Database = {
           markup_percent?: number
           min_price?: number
           price_adjustment_id?: string | null
+          pricing_mode?: Database["public"]["Enums"]["pricing_mode"]
           purchase_cost?: number
           sale_price?: number
           source?: string
@@ -261,6 +330,7 @@ export type Database = {
           markup_percent?: number
           min_price?: number
           price_adjustment_id?: string | null
+          pricing_mode?: Database["public"]["Enums"]["pricing_mode"]
           purchase_cost?: number
           sale_price?: number
           source?: string
@@ -348,6 +418,7 @@ export type Database = {
           min_price: number
           min_stock: number
           model: string | null
+          pricing_mode: Database["public"]["Enums"]["pricing_mode"]
           product_id: string
           purchase_cost: number
           sale_price: number
@@ -373,6 +444,7 @@ export type Database = {
           min_price?: number
           min_stock?: number
           model?: string | null
+          pricing_mode?: Database["public"]["Enums"]["pricing_mode"]
           product_id: string
           purchase_cost?: number
           sale_price?: number
@@ -397,6 +469,7 @@ export type Database = {
           min_price?: number
           min_stock?: number
           model?: string | null
+          pricing_mode?: Database["public"]["Enums"]["pricing_mode"]
           product_id?: string
           purchase_cost?: number
           sale_price?: number
@@ -1124,7 +1197,13 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      apply_price_adjustment: {
+        Args: {
+          p_adjustment: Json
+          p_items: Json
+        }
+        Returns: string
+      }
     }
     Enums: {
       discount_type: "percentage" | "value"
@@ -1135,6 +1214,8 @@ export type Database = {
         | "inventory"
         | "transfer"
         | "manual"
+      price_adjustment_calculation: "current_price" | "recalculate"
+      pricing_mode: "margin" | "markup"
       purchase_status:
         | "draft"
         | "ordered"
@@ -1292,6 +1373,8 @@ export const Constants = {
         "transfer",
         "manual",
       ],
+      price_adjustment_calculation: ["current_price", "recalculate"],
+      pricing_mode: ["margin", "markup"],
       purchase_status: [
         "draft",
         "ordered",

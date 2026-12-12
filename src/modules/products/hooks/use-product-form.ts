@@ -40,8 +40,6 @@ export type VariantDraft = {
   model: string
   purchaseCost: string
   additionalCost: string
-  salePrice: string
-  minPrice: string
   minStock: string
   maxStock: string
   weightKg: string
@@ -74,8 +72,6 @@ function createEmptyVariant(partial: Partial<VariantDraft> = {}): VariantDraft {
     model: "",
     purchaseCost: "",
     additionalCost: "",
-    salePrice: "",
-    minPrice: "",
     minStock: "",
     maxStock: "",
     weightKg: "",
@@ -143,8 +139,6 @@ export function useProductForm(productId?: string) {
           model: variant.model ?? "",
           purchaseCost: formatCurrencyInput(variant.purchaseCost),
           additionalCost: formatCurrencyInput(variant.additionalCost),
-          salePrice: formatCurrencyInput(variant.salePrice),
-          minPrice: formatCurrencyInput(variant.minPrice),
           minStock: formatIntegerInput(variant.minStock),
           maxStock: formatIntegerInput(variant.maxStock),
           weightKg:
@@ -368,8 +362,6 @@ export function useProductForm(productId?: string) {
         "additionalCost",
         variant.additionalCost,
       ),
-      salePrice: readDecimal(variant.clientId, "salePrice", variant.salePrice),
-      minPrice: readDecimal(variant.clientId, "minPrice", variant.minPrice),
       minStock: readInteger(variant.clientId, "minStock", variant.minStock),
       maxStock: readInteger(variant.clientId, "maxStock", variant.maxStock),
       weightKg: variant.weightKg.trim()
