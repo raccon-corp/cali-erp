@@ -4,7 +4,7 @@ import { Err, Ok, type Result } from "@/lib/result"
 import { ProductsRepository } from "@/modules/products/repositories/products-repository"
 import {
   buildPriceHistoryEntry,
-  hasCostOrPrice,
+  hasCost,
   toVariantInsert,
   toVariantPatch,
 } from "@/modules/products/use-cases/variant-mappers"
@@ -80,11 +80,9 @@ export class UpdateProductUseCase {
             }
           } else {
             const old = existing.data
-            const priceChanged =
+            const costChanged =
               old.purchase_cost !== variant.purchaseCost ||
-              old.additional_cost !== variant.additionalCost ||
-              old.sale_price !== variant.salePrice ||
-              old.min_price !== variant.minPrice
+              old.additional_cost !== variant.additionalCost
 
             const { error } = await this.repository.updateVariant(
               variant.id,
@@ -95,9 +93,23 @@ export class UpdateProductUseCase {
               return Err(getSupabaseErrorMessage(error))
             }
 
-            if (priceChanged) {
+            if (costChanged) {
               await this.repository.recordPriceHistory(
-                buildPriceHistoryEntry(variant.id, variant, actor?.id ?? null),
+                buildPriceHistoryEntry(
+                  variant.id,
+                  {
+                    purchaseCost: variant.purchaseCost,
+                    additionalCost: variant.additionalCost,
+                    salePrice: old.sale_price,
+                    minPrice: old.min_price,
+                    taxRate: old.tax_rate,
+                    marginPercent: old.desired_margin_percent,
+                    markupPercent: old.markup_percent,
+                    suggestedPrice: old.suggested_price,
+                    pricingMode: old.pricing_mode,
+                  },
+                  actor?.id ?? null,
+                ),
               )
             }
           }
@@ -121,9 +133,23 @@ export class UpdateProductUseCase {
           return Err(getSupabaseErrorMessage(error))
         }
 
-        if (created && hasCostOrPrice(variant)) {
+        if (created && hasCost(variant)) {
           await this.repository.recordPriceHistory(
-            buildPriceHistoryEntry(created.id, variant, actor?.id ?? null),
+            buildPriceHistoryEntry(
+              created.id,
+              {
+                purchaseCost: variant.purchaseCost,
+                additionalCost: variant.additionalCost,
+                salePrice: 0,
+                minPrice: 0,
+                taxRate: 0,
+                marginPercent: 0,
+                markupPercent: 0,
+                suggestedPrice: 0,
+                pricingMode: "margin",
+              },
+              actor?.id ?? null,
+            ),
           )
         }
       }

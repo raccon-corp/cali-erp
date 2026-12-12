@@ -18,6 +18,10 @@ const UNIQUE_CONSTRAINT_MESSAGES: Array<[string, string]> = [
     "product_categories_name_per_parent",
     "Já existe uma categoria com este nome neste nível.",
   ],
+  [
+    "payment_methods_name_key",
+    "Já existe uma forma de pagamento com este nome.",
+  ],
 ]
 
 export function getSupabaseErrorMessage(

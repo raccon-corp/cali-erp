@@ -22,3 +22,19 @@ values
    null, null, null, 'Campinas', 'SP', 0, false,
    'Fornecedor de exemplo (seed) — inativo, valida o filtro is_active')
 on conflict (document) do nothing;
+
+-- Imposto inicial sem alíquota.
+insert into public.taxes (name, kind, rate, is_percentage, is_active)
+select 'Isento', 'isento', 0, true, true
+where not exists (select 1 from public.taxes where name = 'Isento');
+
+-- Formas de pagamento básicas com taxa zero para configuração pelo usuário.
+insert into public.payment_methods
+  (name, fee_percent, max_installments, is_active, sort_order)
+values
+  ('Dinheiro', 0, 1, true, 10),
+  ('PIX', 0, 1, true, 20),
+  ('Débito', 0, 1, true, 30),
+  ('Crédito à vista', 0, 1, true, 40),
+  ('Crédito parcelado', 0, 12, true, 50)
+on conflict (name) do nothing;

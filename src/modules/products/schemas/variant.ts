@@ -44,14 +44,6 @@ export const variantInputSchema = z
       .number()
       .finite("Informe um valor numérico válido.")
       .nonnegative("O custo adicional não pode ser negativo."),
-    salePrice: z
-      .number()
-      .finite("Informe um valor numérico válido.")
-      .nonnegative("O preço de venda não pode ser negativo."),
-    minPrice: z
-      .number()
-      .finite("Informe um valor numérico válido.")
-      .nonnegative("O preço mínimo não pode ser negativo."),
     minStock: z
       .number()
       .int("O estoque mínimo deve ser um número inteiro.")
@@ -71,18 +63,6 @@ export const variantInputSchema = z
         code: "custom",
         path: ["maxStock"],
         message: "O estoque máximo deve ser maior ou igual ao estoque mínimo.",
-      })
-    }
-
-    if (
-      data.minPrice > 0 &&
-      data.salePrice > 0 &&
-      data.minPrice > data.salePrice
-    ) {
-      ctx.addIssue({
-        code: "custom",
-        path: ["minPrice"],
-        message: "O preço mínimo não pode ser maior que o preço de venda.",
       })
     }
   })

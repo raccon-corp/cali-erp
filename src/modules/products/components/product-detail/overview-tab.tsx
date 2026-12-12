@@ -1,7 +1,10 @@
+import { useNavigate } from "react-router-dom"
+
 import { formatCurrency, formatQuantity } from "@/lib/format"
 import { StatCard } from "@/modules/products/components/stat-card"
 import type { ProductDetail } from "@/modules/products/schemas/product"
 import { Badge } from "@/components/ui/badge"
+import { Button } from "@/components/ui/button"
 import {
   Table,
   TableBody,
@@ -26,6 +29,7 @@ function variantAttributes(
 }
 
 export function ProductOverviewTab({ product }: { product: ProductDetail }) {
+  const navigate = useNavigate()
   const variants = product.variants
 
   const totalStock = variants.reduce(
@@ -92,6 +96,7 @@ export function ProductOverviewTab({ product }: { product: ProductDetail }) {
             <TableHead>Estoque</TableHead>
             <TableHead>Mín./Máx.</TableHead>
             <TableHead>Status</TableHead>
+            <TableHead className="text-right">Ações</TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
@@ -125,6 +130,20 @@ export function ProductOverviewTab({ product }: { product: ProductDetail }) {
                 ) : (
                   <Badge variant="secondary">Inativo</Badge>
                 )}
+              </TableCell>
+              <TableCell>
+                <div className="flex items-center justify-end gap-1">
+                  <Button
+                    variant="ghost"
+                    size="icon-sm"
+                    aria-label="Precificar"
+                    onClick={() =>
+                      navigate(`/precos/${variant.id}`)
+                    }
+                  >
+                    <TagIcon />
+                  </Button>
+                </div>
               </TableCell>
             </TableRow>
           ))}

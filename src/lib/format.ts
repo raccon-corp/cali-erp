@@ -8,12 +8,21 @@ const quantityFormatter = new Intl.NumberFormat("pt-BR", {
   maximumFractionDigits: 3,
 })
 
+const percentFormatter = new Intl.NumberFormat("pt-BR", {
+  minimumFractionDigits: 0,
+  maximumFractionDigits: 3,
+})
+
 export function formatCurrency(value: number): string {
   return currencyFormatter.format(value)
 }
 
 export function formatQuantity(value: number): string {
   return quantityFormatter.format(value)
+}
+
+export function formatPercent(value: number): string {
+  return `${percentFormatter.format(value)}%`
 }
 
 export function formatDate(iso: string): string {
