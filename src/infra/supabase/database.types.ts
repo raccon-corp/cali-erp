@@ -1204,7 +1204,6 @@ export type Database = {
         }
         Returns: string
       }
-      [_ in never]: never
     }
     Enums: {
       discount_type: "percentage" | "value"

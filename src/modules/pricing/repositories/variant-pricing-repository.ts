@@ -212,7 +212,7 @@ export class VariantPricingRepository {
         return { data: [], error: null }
       }
       query = query.in("id", params.variantIds)
-    } else if (params.scope === "category") {
+    } else if (params.scope === "category" && params.categoryId) {
       query = query.eq("products.category_id", params.categoryId)
     }
 

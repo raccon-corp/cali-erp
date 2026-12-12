@@ -62,7 +62,7 @@ export class ApplyPriceAdjustmentUseCase {
       return Err("Nenhuma variação encontrada para o reajuste.")
     }
 
-    const items = variants.map((variant) => {
+    const computed = variants.map((variant) => {
       const result = computePriceAdjustment(
         {
           oldSalePrice: variant.salePrice,
@@ -81,25 +81,15 @@ export class ApplyPriceAdjustmentUseCase {
         minMarginPercent,
       )
 
-      if (result.invalid) {
-        return {
-          variant,
-          error: result.message ?? "Item inválido.",
-        }
-      }
-
-      return {
-        variant,
-        result,
-        error: null,
-      }
+      return { variant, result }
     })
 
-    const invalid = items.filter((item) => item.error !== null)
+    const invalid = computed.filter((item) => item.result.invalid)
 
     if (invalid.length > 0) {
+      const message = invalid[0]?.result.message ?? "Item inválido."
       return Err(
-        `${invalid.length} variação(ões) não podem ser reajustadas: ${invalid[0]?.error}. Ajuste os parâmetros e tente novamente.`,
+        `${invalid.length} variação(ões) não podem ser reajustadas: ${message}. Ajuste os parâmetros e tente novamente.`,
       )
     }
 
@@ -120,7 +110,7 @@ export class ApplyPriceAdjustmentUseCase {
       applied_by: actor.id,
     }
 
-    const p_items = items.map(({ variant, result }) => ({
+    const p_items = computed.map(({ variant, result }) => ({
       variant_id: variant.variantId,
       old_sale_price: variant.salePrice,
       new_sale_price: result.newSalePrice,
