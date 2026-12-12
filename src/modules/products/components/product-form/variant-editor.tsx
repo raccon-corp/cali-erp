@@ -191,32 +191,6 @@ function VariantRow({
           <FieldError>{fieldError("additionalCost")}</FieldError>
         </Field>
 
-        <Field data-invalid={Boolean(fieldError("salePrice"))}>
-          <FieldLabel>Preço de venda</FieldLabel>
-          <CurrencyInput
-            value={variant.salePrice}
-            onValueChange={(value) =>
-              onUpdateVariant(variant.clientId, { salePrice: value })
-            }
-            placeholder="0,00"
-            aria-invalid={Boolean(fieldError("salePrice"))}
-          />
-          <FieldError>{fieldError("salePrice")}</FieldError>
-        </Field>
-
-        <Field data-invalid={Boolean(fieldError("minPrice"))}>
-          <FieldLabel>Preço mínimo</FieldLabel>
-          <CurrencyInput
-            value={variant.minPrice}
-            onValueChange={(value) =>
-              onUpdateVariant(variant.clientId, { minPrice: value })
-            }
-            placeholder="0,00"
-            aria-invalid={Boolean(fieldError("minPrice"))}
-          />
-          <FieldError>{fieldError("minPrice")}</FieldError>
-        </Field>
-
         <Field data-invalid={Boolean(fieldError("minStock"))}>
           <FieldLabel>Estoque mínimo</FieldLabel>
           <IntegerInput

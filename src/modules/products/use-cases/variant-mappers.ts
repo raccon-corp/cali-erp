@@ -4,13 +4,8 @@ import type {
 } from "@/infra/supabase/database.types"
 import type { VariantInput } from "@/modules/products/schemas/variant"
 
-export function hasCostOrPrice(variant: VariantInput): boolean {
-  return (
-    variant.purchaseCost > 0 ||
-    variant.additionalCost > 0 ||
-    variant.salePrice > 0 ||
-    variant.minPrice > 0
-  )
+export function hasCost(variant: VariantInput): boolean {
+  return variant.purchaseCost > 0 || variant.additionalCost > 0
 }
 
 export function toVariantInsert(
@@ -24,8 +19,6 @@ export function toVariantInsert(
     model: variant.model ?? null,
     purchase_cost: variant.purchaseCost,
     additional_cost: variant.additionalCost,
-    sale_price: variant.salePrice,
-    min_price: variant.minPrice,
     min_stock: variant.minStock,
     max_stock: variant.maxStock,
     weight_kg: variant.weightKg ?? null,
@@ -44,8 +37,6 @@ export function toVariantPatch(
     model: variant.model ?? null,
     purchase_cost: variant.purchaseCost,
     additional_cost: variant.additionalCost,
-    sale_price: variant.salePrice,
-    min_price: variant.minPrice,
     min_stock: variant.minStock,
     max_stock: variant.maxStock,
     weight_kg: variant.weightKg ?? null,
@@ -58,21 +49,34 @@ export function toVariantPatch(
   return patch
 }
 
+export type PriceHistorySnapshot = {
+  purchaseCost: number
+  additionalCost: number
+  salePrice: number
+  minPrice: number
+  taxRate: number
+  marginPercent: number
+  markupPercent: number
+  suggestedPrice: number
+  pricingMode: "margin" | "markup"
+}
+
 export function buildPriceHistoryEntry(
   variantId: string,
-  variant: VariantInput,
+  snapshot: PriceHistorySnapshot,
   actorId: string | null,
 ): TablesInsert<"product_price_history"> {
   return {
     variant_id: variantId,
-    purchase_cost: variant.purchaseCost,
-    additional_cost: variant.additionalCost,
-    sale_price: variant.salePrice,
-    min_price: variant.minPrice,
-    tax_rate: 0,
-    margin_percent: 0,
-    markup_percent: 0,
-    suggested_price: 0,
+    purchase_cost: snapshot.purchaseCost,
+    additional_cost: snapshot.additionalCost,
+    sale_price: snapshot.salePrice,
+    min_price: snapshot.minPrice,
+    tax_rate: snapshot.taxRate,
+    margin_percent: snapshot.marginPercent,
+    markup_percent: snapshot.markupPercent,
+    suggested_price: snapshot.suggestedPrice,
+    pricing_mode: snapshot.pricingMode,
     source: "manual",
     changed_by: actorId,
     effective_at: new Date().toISOString(),

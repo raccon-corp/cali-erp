@@ -9,6 +9,8 @@ import { Login } from "@/modules/auth/pages/login"
 import { SignUp } from "@/modules/auth/pages/sign-up"
 import { InventoryPage } from "@/modules/inventory/pages/inventory-list"
 import { PricingPage } from "@/modules/pricing/pages/pricing-list"
+import { PricingVariantPage } from "@/modules/pricing/pages/pricing-variant"
+import { PriceAdjustmentPage } from "@/modules/pricing/pages/price-adjustment"
 import { CategoriesPage } from "@/modules/products/pages/categories"
 import { ProductDetailPage } from "@/modules/products/pages/product-detail"
 import { ProductFormPage } from "@/modules/products/pages/product-form"
@@ -32,7 +34,11 @@ export const router = createBrowserRouter(
             <Route path=":productId" element={<ProductDetailPage />} />
             <Route path=":productId/editar" element={<ProductFormPage />} />
           </Route>
-          <Route path="precos" element={<PricingPage />} />
+          <Route path="precos">
+            <Route index element={<PricingPage />} />
+            <Route path="reajustar" element={<PriceAdjustmentPage />} />
+            <Route path=":variantId" element={<PricingVariantPage />} />
+          </Route>
           <Route path="estoque" element={<InventoryPage />} />
           <Route path="compras" element={<PurchasesPage />} />
         </Route>
