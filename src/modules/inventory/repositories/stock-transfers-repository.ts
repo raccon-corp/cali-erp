@@ -109,7 +109,7 @@ export class StockTransfersRepository {
     }
 
     if (params.status) {
-      query = query.eq("status", params.status)
+      query = query.eq("status", params.status as Tables<"stock_transfers">["status"])
     }
 
     const { data, error, count } = await query
@@ -176,7 +176,7 @@ export class StockTransfersRepository {
 
   async setStatus(
     id: string,
-    status: string,
+    status: Tables<"stock_transfers">["status"],
     completedAt: string | null,
   ): Promise<{ error: PostgrestError | null }> {
     const { error } = await supabase

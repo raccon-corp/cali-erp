@@ -84,11 +84,11 @@ export class StockMovementsRepository {
     }
 
     if (params.type) {
-      query = query.eq("type", params.type)
+      query = query.eq("type", params.type as Tables<"stock_movements">["type"])
     }
 
     if (params.origin) {
-      query = query.eq("origin", params.origin)
+      query = query.eq("origin", params.origin as Tables<"stock_movements">["origin"])
     }
 
     if (params.dateFrom) {

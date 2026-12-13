@@ -106,7 +106,7 @@ export class StockReservationsRepository {
     }
 
     if (params.status) {
-      query = query.eq("status", params.status)
+      query = query.eq("status", params.status as Tables<"stock_reservations">["status"])
     }
 
     const { data, error, count } = await query
