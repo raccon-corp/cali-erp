@@ -1,6 +1,7 @@
 import { getCurrentActor } from "@/infra/supabase/current-user"
 import { getSupabaseErrorMessage } from "@/infra/supabase/errors"
 import { Err, Ok, type Result } from "@/lib/result"
+import { StockItemsRepository } from "@/modules/inventory/repositories/stock-items-repository"
 import { ProductsRepository } from "@/modules/products/repositories/products-repository"
 import {
   buildPriceHistoryEntry,
@@ -15,9 +16,14 @@ import {
 
 export class UpdateProductUseCase {
   private readonly repository: ProductsRepository
+  private readonly stockItemsRepository: StockItemsRepository
 
-  constructor(repository: ProductsRepository = new ProductsRepository()) {
+  constructor(
+    repository: ProductsRepository = new ProductsRepository(),
+    stockItemsRepository: StockItemsRepository = new StockItemsRepository(),
+  ) {
     this.repository = repository
+    this.stockItemsRepository = stockItemsRepository
   }
 
   async execute(input: UpdateProductInput): Promise<Result<{ id: string }>> {
@@ -60,8 +66,12 @@ export class UpdateProductUseCase {
 
     const actor = await getCurrentActor()
 
+    const variantIds: string[] = []
+
     for (const variant of product.variants) {
       if (variant.id) {
+        variantIds.push(variant.id)
+
         const existing = await this.repository.findVariantById(variant.id)
 
         if (existing.error) {
@@ -114,13 +124,17 @@ export class UpdateProductUseCase {
             }
           }
         } else {
-          const { error } = await this.repository.createVariant({
+          const { data: created, error } = await this.repository.createVariant({
             product_id: product.id,
             ...toVariantInsert(variant),
           })
 
           if (error) {
             return Err(getSupabaseErrorMessage(error))
+          }
+
+          if (created) {
+            variantIds.push(created.id)
           }
         }
       } else {
@@ -131,6 +145,10 @@ export class UpdateProductUseCase {
 
         if (error) {
           return Err(getSupabaseErrorMessage(error))
+        }
+
+        if (created) {
+          variantIds.push(created.id)
         }
 
         if (created && hasCost(variant)) {
@@ -154,6 +172,9 @@ export class UpdateProductUseCase {
         }
       }
     }
+
+    // Garante saldos zerados para variações novas/atualizadas.
+    await this.stockItemsRepository.ensureForVariants(variantIds)
 
     return Ok({ id: product.id })
   }

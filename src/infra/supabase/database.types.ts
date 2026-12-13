@@ -860,6 +860,7 @@ export type Database = {
           balance_quantity: number | null
           created_at: string
           created_by: string | null
+          direction: number
           id: string
           location_id: string
           movement_date: string
@@ -881,6 +882,7 @@ export type Database = {
           balance_quantity?: number | null
           created_at?: string
           created_by?: string | null
+          direction?: number
           id?: string
           location_id: string
           movement_date?: string
@@ -901,6 +903,7 @@ export type Database = {
           balance_quantity?: number | null
           created_at?: string
           created_by?: string | null
+          direction?: number
           id?: string
           location_id?: string
           movement_date?: string
