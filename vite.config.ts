@@ -32,9 +32,9 @@ export default defineConfig(({ mode }) => {
   const base = env.VITE_BASE || '/'
   const outDir = env.VITE_OUT_DIR || 'dist'
 
-  // O Cloudflare serve o SPA nativamente (`not_found_handling` no wrangler) e
-  // um 404.html na raiz desativaria esse fallback. Só geramos o arquivo em
-  // hosts que dependem dele (GitHub Pages, que sempre usa base não raiz).
+  // O GitHub Pages não conhece as rotas do SPA e devolve 404 em recarregamentos.
+  // Geramos um `404.html` sempre que o base não é a raiz (caso do Pages, que
+  // usa `/cali-erp/`), fazendo o roteador assumir a navegação.
   const generateSpa404 =
     env.VITE_SPA_FALLBACK_404 === 'true' ||
     (env.VITE_SPA_FALLBACK_404 !== 'false' && base !== '/')

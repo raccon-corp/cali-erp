@@ -52,29 +52,11 @@ bun run db:reset   # recria o banco local
 
 ## Deploy
 
-O app é publicado como site estático. A URL base e a pasta de saída do build são
-controladas por `VITE_BASE` e `VITE_OUT_DIR` (padrões em [vite.config.ts](./vite.config.ts)).
-O arquivo [wrangler.jsonc](./wrangler.jsonc) configura o Cloudflare para servir o
-SPA (`not_found_handling: single-page-application`). O plugin `spa-fallback-404`
-copia `index.html` para `404.html` apenas quando necessário (GitHub Pages).
-
-### Cloudflare (Workers com assets estáticos)
-
-- Build command: `bun install --frozen-lockfile && bun run build`
-- Deploy command: `npx wrangler deploy`
-- Output do build: `dist` (padrão)
-- Variáveis de ambiente:
-  - `VITE_BASE=/`
-  - `VITE_SUPABASE_URL`
-  - `VITE_SUPABASE_PUBLISHABLE_KEY`
-  - `VITE_SIGN_UP_ENABLED=false`
-- O fallback das rotas do SPA vem do `wrangler.jsonc`; não use `_redirects` com regra para `/index.html` (o Cloudflare detecta loop e rejeita o deploy).
-
-### Cloudflare Pages (projetos antigos)
-
-- Build command: `bun install --frozen-lockfile && bun run build`
-- Output directory: `dist`
-- Sem `404.html` na raiz, o Pages serve `index.html` automaticamente para rotas do SPA.
+O app é publicado como site estático no GitHub Pages. A URL base e a pasta de
+saída do build são controladas por `VITE_BASE` e `VITE_OUT_DIR` (padrões em
+[vite.config.ts](./vite.config.ts)). O plugin `spa-fallback-404` copia
+`index.html` para `404.html` quando necessário para cobrir o fallback das rotas
+do SPA.
 
 ### GitHub Pages
 
