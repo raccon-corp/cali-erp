@@ -18,6 +18,7 @@ import {
 } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
 import { Spinner } from "@/components/ui/spinner"
+import { assetUrl } from "@/lib/asset-url"
 
 type AccessStateProps = {
   title: string
@@ -73,7 +74,7 @@ export function SignUp() {
         <CardHeader>
           <div className="mb-2 flex items-center gap-2">
             <img
-              src="/icon.png"
+              src={assetUrl("icon.png")}
               alt="CALIMAN"
               className="size-8 rounded-md"
             />

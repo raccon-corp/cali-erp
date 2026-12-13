@@ -5,6 +5,7 @@ import { Link } from "react-router-dom"
 
 import { NavMain } from "@/components/nav-main"
 import { NavUser } from "@/components/nav-user"
+import { assetUrl } from "@/lib/asset-url"
 import {
   Sidebar,
   SidebarContent,
@@ -51,7 +52,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
         <Link to="/" className="flex items-center gap-2 px-2 py-1.5">
           <div className="flex aspect-square shrink-0 items-center justify-center rounded-lg bg-sidebar-primary">
             <img
-              src="/icon.png"
+              src={assetUrl("icon.png")}
               alt="CALIMAN"
               className="size-7 transition-[width,height] group-data-[collapsible=icon]:size-5"
             />
