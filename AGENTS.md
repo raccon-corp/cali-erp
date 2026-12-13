@@ -96,5 +96,5 @@ Sempre valide a menssagem de commit com o usuário antes de executar o comando.
 ## Roules
 
 - Sempre releia os arquivos que vc edita para não sobrepor as modificações feitas pelo usuário.
-- Nunca realize verificações da solução, o usuário se responsabiliza por validar a implementação.
+- Nunca realize verificações da solução, apenas verifique se o build passa. o usuário se responsabiliza por validar a implementação.
 - Não realize os comando de verificação de lint. o usuário se responsabiliza por validar o lint
