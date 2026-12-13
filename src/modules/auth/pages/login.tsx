@@ -19,6 +19,7 @@ import {
 import { Input } from "@/components/ui/input"
 import { Spinner } from "@/components/ui/spinner"
 import { useAuth } from "@/hooks/use-auth"
+import { assetUrl } from "@/lib/asset-url"
 import { signInSchema } from "@/modules/auth/schemas/sign-in"
 
 type FieldErrors = Partial<Record<"email" | "password", string>>
@@ -90,7 +91,7 @@ export function Login() {
         <CardHeader>
           <div className="mb-2 flex items-center gap-2">
             <img
-              src="/icon.png"
+              src={assetUrl("icon.png")}
               alt="CALIMAN"
               className="size-8 rounded-md"
             />
