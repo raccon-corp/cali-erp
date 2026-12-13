@@ -335,6 +335,12 @@ export class ProductsRepository {
     return { data, error }
   }
 
+  async deleteProduct(id: string): Promise<{ error: PostgrestError | null }> {
+    const { error } = await supabase.from("products").delete().eq("id", id)
+
+    return { error }
+  }
+
   async createVariant(
     variant: TablesInsert<"product_variants">,
   ): Promise<{ data: VariantRow | null; error: PostgrestError | null }> {

@@ -2,6 +2,7 @@ import type { PostgrestError } from "@supabase/supabase-js"
 
 import { supabase } from "@/infra/supabase/client"
 import type { TablesUpdate } from "@/infra/supabase/database.types"
+import { findVariantIdsBySearch } from "@/modules/inventory/repositories/stock-variant-lookup"
 import {
   calculateMinPrice,
   calculatePracticedContribution,
@@ -161,9 +162,17 @@ export class VariantPricingRepository {
 
     const searchTerm = params.search.trim()
     if (searchTerm) {
-      query = query.or(
-        `sku.ilike.%${searchTerm}%,products.name.ilike.%${searchTerm}%,products.code.ilike.%${searchTerm}%`,
-      )
+      const { ids, error } = await findVariantIdsBySearch(searchTerm)
+
+      if (error) {
+        return { data: [], total: 0, error }
+      }
+
+      if (ids.length === 0) {
+        return { data: [], total: 0, error: null }
+      }
+
+      query = query.in("id", ids)
     }
 
     const { data, error, count } = await query

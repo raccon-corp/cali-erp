@@ -1,6 +1,7 @@
 import { getCurrentActor } from "@/infra/supabase/current-user"
 import { getSupabaseErrorMessage } from "@/infra/supabase/errors"
 import { Err, Ok, type Result } from "@/lib/result"
+import { StockItemsRepository } from "@/modules/inventory/repositories/stock-items-repository"
 import { ProductsRepository } from "@/modules/products/repositories/products-repository"
 import {
   buildPriceHistoryEntry,
@@ -14,9 +15,14 @@ import {
 
 export class CreateProductUseCase {
   private readonly repository: ProductsRepository
+  private readonly stockItemsRepository: StockItemsRepository
 
-  constructor(repository: ProductsRepository = new ProductsRepository()) {
+  constructor(
+    repository: ProductsRepository = new ProductsRepository(),
+    stockItemsRepository: StockItemsRepository = new StockItemsRepository(),
+  ) {
     this.repository = repository
+    this.stockItemsRepository = stockItemsRepository
   }
 
   async execute(input: CreateProductInput): Promise<Result<{ id: string }>> {
@@ -91,6 +97,17 @@ export class CreateProductUseCase {
     const variantIdBySku = new Map(
       data.product_variants.map((variant) => [variant.sku, variant.id]),
     )
+
+    const variantIds = data.product_variants.map((variant) => variant.id)
+    const ensureError = await this.stockItemsRepository.ensureForVariants(
+      variantIds,
+    )
+
+    if (ensureError.error) {
+      await this.stockItemsRepository.deleteByVariants(variantIds)
+      await this.repository.deleteProduct(data.id)
+      return Err(getSupabaseErrorMessage(ensureError.error))
+    }
 
     for (const variant of product.variants) {
       if (!hasCost(variant)) {
