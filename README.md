@@ -80,9 +80,22 @@ copia `index.html` para `404.html` apenas quando necessário (GitHub Pages).
 
 > Pages não funciona em repositório privado no plano gratuito (requer GitHub Pro/Team).
 
-- Defina `VITE_BASE=/<nome-do-repositorio>/` (ex.: `/cali-erp/`).
-- Publique via GitHub Actions com `upload-pages-artifact` apontando para a pasta de saída do build.
-- Com `VITE_BASE` diferente de `/`, o build gera o `404.html` que cobre o fallback das rotas.
+O deploy é feito pelo workflow [.github/workflows/deploy-pages.yml](./.github/workflows/deploy-pages.yml),
+que dispara em push na branch `master` (ou manualmente via `workflow_dispatch`).
+
+Configuração inicial:
+
+1. **Settings → Pages → Source → GitHub Actions**.
+2. **Settings → Secrets and variables → Actions** e crie os secrets:
+   - `VITE_SUPABASE_URL`
+   - `VITE_SUPABASE_PUBLISHABLE_KEY`
+   - `VITE_SIGN_UP_TOKEN` (opcional, só se for manter o cadastro inicial ativo)
+3. O `VITE_BASE` é calculado automaticamente como `/<nome-do-repositorio>/`
+   (ex.: `/cali-erp/`). Para sobrescrever (ex.: repositório `<org>.github.io`, que
+   serve na raiz), crie a repository variable `VITE_BASE=/`.
+4. O build roda com `VITE_SIGN_UP_ENABLED=false`; a rota `/cadastro-inicial/` não é
+   publicada no site. Com `VITE_BASE` diferente de `/`, o build gera o `404.html`
+   que cobre o fallback das rotas do SPA.
 
 Em qualquer host, cadastre a URL final do site em **Supabase → Authentication → URL Configuration** (Site URL e Redirect URLs).
 
