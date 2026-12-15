@@ -514,7 +514,11 @@ function SidebarMenuButton({
     defaultTagName: "button",
     props: mergeProps<"button">(
       {
-        className: cn(sidebarMenuButtonVariants({ variant, size }), className),
+        className: cn(
+          sidebarMenuButtonVariants({ variant, size }),
+          isMobile && "h-12 gap-3 p-3 text-md [&_svg]:size-4",
+          className
+        ),
       },
       props
     ),

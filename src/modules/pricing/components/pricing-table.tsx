@@ -41,7 +41,10 @@ export function PricingTable({
   return (
     <>
       <div className="hidden md:block">
-        <Table className="[&_th]:px-2 [&_td]:px-2">
+        <Table
+          className="[&_th]:px-2 [&_td]:px-2"
+          containerClassName="md:max-h-[55vh]"
+        >
           <TableHeader>
             <TableRow>
               <TableHead className="w-10">
