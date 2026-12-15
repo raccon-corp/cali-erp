@@ -50,7 +50,7 @@ function CurrencyInput({
       <span
         aria-hidden="true"
         className={cn(
-          "pointer-events-none absolute inset-y-0 left-0 flex items-center text-sm",
+          "pointer-events-none absolute inset-y-0 left-2.5 flex items-center text-base md:text-sm",
           invalid ? "text-destructive" : "text-muted-foreground",
         )}
       >

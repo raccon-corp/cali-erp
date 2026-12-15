@@ -89,7 +89,7 @@ function VariantRow({
         </Button>
       </div>
 
-      <div className="grid grid-cols-2 gap-x-4 gap-y-4 md:grid-cols-3 lg:grid-cols-4">
+      <div className="grid grid-cols-1 gap-x-4 gap-y-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
         <Field>
           <FieldLabel>Cor</FieldLabel>
           <Input
@@ -229,7 +229,7 @@ function VariantRow({
           />
         </Field>
 
-        <Field orientation="horizontal" className="col-span-2 lg:col-span-4">
+        <Field orientation="horizontal" className="sm:col-span-2 lg:col-span-4">
           <FieldLabel>Ativo</FieldLabel>
           <Switch
             checked={variant.isActive}

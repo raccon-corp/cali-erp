@@ -51,7 +51,7 @@ export function ProductFormPage() {
 
   return (
     <div className="flex flex-col gap-6">
-      <header className="flex items-center gap-3">
+      <header className="flex flex-wrap items-center gap-3">
         <Button
           variant="ghost"
           size="icon-sm"
@@ -111,7 +111,7 @@ export function ProductFormPage() {
             </CardContent>
           </Card>
 
-          <div className="flex justify-end gap-2">
+          <div className="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
             <Button variant="outline" onClick={handleCancel}>
               Cancelar
             </Button>

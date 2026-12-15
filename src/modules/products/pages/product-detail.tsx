@@ -131,7 +131,7 @@ export function ProductDetailPage() {
 
   return (
     <div className="flex flex-col gap-6">
-      <header className="flex items-center gap-3">
+      <header className="flex flex-wrap items-center gap-3">
         <Button
           variant="ghost"
           size="icon-sm"
@@ -141,12 +141,12 @@ export function ProductDetailPage() {
           <ArrowLeftIcon />
         </Button>
 
-        <div className="flex flex-1 items-center gap-4">
+        <div className="flex min-w-0 flex-1 items-center gap-3 sm:gap-4">
           {primaryImage?.url ? (
             <img
               src={primaryImage.url}
               alt={product.name}
-              className="size-14 rounded-none object-cover ring-1 ring-foreground/10"
+              className="size-14 rounded-lg object-cover ring-1 ring-foreground/10"
             />
           ) : (
             <div className="flex size-14 items-center justify-center bg-muted text-muted-foreground">
@@ -171,9 +171,10 @@ export function ProductDetailPage() {
           </div>
         </div>
 
-        <div className="flex gap-2">
+        <div className="flex w-full flex-wrap gap-2 sm:w-auto sm:flex-nowrap">
           <Button
             variant="outline"
+            className="flex-1 sm:flex-none"
             onClick={() => navigate(`/produtos/${product.id}/editar`)}
           >
             <PencilIcon data-icon="inline-start" />
@@ -183,7 +184,10 @@ export function ProductDetailPage() {
           <AlertDialog open={toggleOpen} onOpenChange={setToggleOpen}>
             <AlertDialogTrigger
               render={
-                <Button variant={product.isActive ? "outline" : "default"}>
+                <Button
+                  variant={product.isActive ? "outline" : "default"}
+                  className="flex-1 sm:flex-none"
+                >
                   {product.isActive ? (
                     <PowerOffIcon data-icon="inline-start" />
                   ) : (
