@@ -168,7 +168,7 @@ export function StockMovementsTab({
 
   return (
     <div className="flex flex-col gap-4">
-      <div className="grid grid-cols-1 items-end gap-x-4 gap-y-4 bg-secondary/40 p-4 ring-1 ring-primary/10 sm:grid-cols-2 lg:grid-cols-6">
+      <div className="grid grid-cols-1 items-end gap-x-4 gap-y-4 rounded-xl bg-secondary/40 p-4 ring-1 ring-primary/10 sm:grid-cols-2 lg:grid-cols-6">
         <Field className="lg:col-span-2">
           <FieldLabel>Busca</FieldLabel>
           <Input

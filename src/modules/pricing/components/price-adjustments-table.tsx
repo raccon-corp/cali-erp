@@ -100,8 +100,8 @@ function AdjustmentItemsDialog({
         {loading ? (
           <Skeleton className="h-40 w-full" />
         ) : (
-          <div className="max-h-96 overflow-y-auto ring-1 ring-foreground/10">
-            <Table>
+          <div>
+            <Table containerClassName="max-h-96 overflow-y-auto">
               <TableHeader>
                 <TableRow>
                   <TableHead>Produto</TableHead>

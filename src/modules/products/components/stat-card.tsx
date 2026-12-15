@@ -28,7 +28,7 @@ export function StatCard({
 }: StatCardProps) {
   return (
     <Card tone={tone}>
-      <CardContent className="flex items-center gap-3">
+      <CardContent className="flex-row items-center gap-3">
         {Icon && (
           <span
             className={cn(

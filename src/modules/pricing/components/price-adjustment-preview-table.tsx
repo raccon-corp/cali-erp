@@ -18,8 +18,8 @@ export function PriceAdjustmentPreviewTable({
   items,
 }: PriceAdjustmentPreviewTableProps) {
   return (
-    <div className="max-h-[32rem] overflow-y-auto ring-1 ring-foreground/10">
-      <Table>
+    <div>
+      <Table containerClassName="max-h-[32rem] overflow-y-auto">
         <TableHeader>
           <TableRow>
             <TableHead>Produto</TableHead>

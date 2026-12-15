@@ -39,7 +39,7 @@ export function PricingTable({
   }
 
   return (
-    <Table>
+    <Table className="[&_th]:px-2 [&_td]:px-2">
       <TableHeader>
         <TableRow>
           <TableHead className="w-10">
@@ -56,8 +56,8 @@ export function PricingTable({
               aria-label="Selecionar todas"
             />
           </TableHead>
-          <TableHead>Produto</TableHead>
-          <TableHead>SKU</TableHead>
+          <TableHead className="w-40">Produto</TableHead>
+          <TableHead className="w-36">SKU</TableHead>
           <TableHead>Categoria</TableHead>
           <TableHead>Custo</TableHead>
           <TableHead>Imposto</TableHead>
@@ -81,7 +81,7 @@ export function PricingTable({
                 aria-label={`Selecionar ${item.sku}`}
               />
             </TableCell>
-            <TableCell>
+            <TableCell className="max-w-40">
               <div className="flex min-w-0 flex-col">
                 <span className="truncate font-medium">{item.productName}</span>
                 <span className="truncate text-xs text-muted-foreground">
@@ -89,7 +89,7 @@ export function PricingTable({
                 </span>
               </div>
             </TableCell>
-            <TableCell>
+            <TableCell className="max-w-36">
               <div className="flex min-w-0 flex-col">
                 <span className="truncate font-medium">{item.sku}</span>
                 <span className="truncate text-xs text-muted-foreground">

@@ -146,7 +146,7 @@ export function ProductDetailPage() {
             <img
               src={primaryImage.url}
               alt={product.name}
-              className="size-14 rounded-none object-cover ring-1 ring-foreground/10"
+              className="size-14 rounded-lg object-cover ring-1 ring-foreground/10"
             />
           ) : (
             <div className="flex size-14 items-center justify-center bg-muted text-muted-foreground">

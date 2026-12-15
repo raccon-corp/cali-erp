@@ -124,7 +124,7 @@ export function StockTransfersTab() {
 
   return (
     <div className="flex flex-col gap-4">
-      <div className="grid grid-cols-1 items-end gap-x-4 gap-y-4 bg-secondary/40 p-4 ring-1 ring-primary/10 sm:grid-cols-2">
+      <div className="grid grid-cols-1 items-end gap-x-4 gap-y-4 rounded-xl bg-secondary/40 p-4 ring-1 ring-primary/10 sm:grid-cols-2">
         <Field>
           <FieldLabel>Local</FieldLabel>
           <Select

@@ -159,12 +159,12 @@ export function ProductImagesTab({ productId }: ProductImagesTabProps) {
           {sortedImages.map((image, index) => (
             <div
               key={image.id}
-              className="flex flex-col gap-2 border border-primary/20 bg-secondary/20 p-2"
+              className="flex flex-col gap-2 overflow-hidden rounded-xl border border-primary/20 bg-secondary/20 p-2"
             >
               <img
                 src={image.url ?? undefined}
                 alt="Imagem do produto"
-                className="aspect-square w-full object-cover"
+                className="aspect-square w-full rounded-lg object-cover"
               />
               <div className="flex items-center justify-between gap-2">
                 {image.isPrimary && <Badge variant="primary">Principal</Badge>}

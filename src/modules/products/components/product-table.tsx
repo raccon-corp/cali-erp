@@ -54,7 +54,7 @@ function ProductThumbnail({ url, name }: { url: string | null; name: string }) {
       <img
         src={url}
         alt={name}
-        className="size-12 shrink-0 rounded-none object-cover ring-1 ring-primary/15"
+        className="size-12 shrink-0 rounded-lg object-cover ring-1 ring-primary/15"
       />
     )
   }

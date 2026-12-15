@@ -47,7 +47,7 @@ export function PricingFiltersBar({
   }
 
   return (
-    <div className="grid grid-cols-1 items-end gap-x-4 gap-y-4 bg-secondary/40 p-4 ring-1 ring-primary/10 sm:grid-cols-2 lg:grid-cols-3">
+    <div className="grid grid-cols-1 items-end gap-x-4 gap-y-4 rounded-xl bg-secondary/40 p-4 ring-1 ring-primary/10 sm:grid-cols-2 lg:grid-cols-3">
       <Field>
         <FieldLabel>Busca</FieldLabel>
         <Input
