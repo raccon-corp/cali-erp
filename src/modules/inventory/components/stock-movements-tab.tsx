@@ -304,84 +304,187 @@ export function StockMovementsTab({
         </Empty>
       ) : (
         <>
-          <Table>
-            <TableHeader>
-              <TableRow>
-                <TableHead>Data</TableHead>
-                <TableHead>Produto</TableHead>
-                <TableHead>Local</TableHead>
-                <TableHead>Tipo</TableHead>
-                <TableHead>Origem</TableHead>
-                <TableHead className="text-right">Qtd</TableHead>
-                <TableHead className="text-right">Custo</TableHead>
-                <TableHead className="text-right">Valor</TableHead>
-                <TableHead className="text-right">Saldo</TableHead>
-                <TableHead className="text-right">Ações</TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {movements.items.map((movement) => (
-                <TableRow key={movement.id}>
-                  <TableCell>{formatDateTime(movement.movementDate)}</TableCell>
-                  <TableCell>
-                    <div className="flex flex-col">
-                      <span className="font-medium">{movement.productName}</span>
-                      <span className="text-xs text-muted-foreground">
-                        {movement.sku}
-                        {movement.attributes !== "—"
-                          ? ` · ${movement.attributes}`
-                          : ""}
-                      </span>
-                    </div>
-                  </TableCell>
-                  <TableCell>{movement.locationName}</TableCell>
-                  <TableCell>
+          <div className="hidden xl:block">
+            <Table className="[&_th]:px-2 [&_td]:px-2">
+              <TableHeader>
+                <TableRow>
+                  <TableHead>Data</TableHead>
+                  <TableHead>Produto</TableHead>
+                  <TableHead>Local</TableHead>
+                  <TableHead>Tipo</TableHead>
+                  <TableHead>Origem</TableHead>
+                  <TableHead className="text-right">Qtd</TableHead>
+                  <TableHead className="text-right">Custo</TableHead>
+                  <TableHead className="text-right">Valor</TableHead>
+                  <TableHead className="text-right">Saldo</TableHead>
+                  <TableHead className="text-right">Ações</TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                {movements.items.map((movement) => (
+                  <TableRow key={movement.id}>
+                    <TableCell>{formatDateTime(movement.movementDate)}</TableCell>
+                    <TableCell className="max-w-64">
+                      <div className="flex min-w-0 flex-col">
+                        <span className="truncate font-medium">
+                          {movement.productName}
+                        </span>
+                        <span className="truncate text-xs text-muted-foreground">
+                          {movement.sku}
+                          {movement.attributes !== "—"
+                            ? ` · ${movement.attributes}`
+                            : ""}
+                        </span>
+                      </div>
+                    </TableCell>
+                    <TableCell className="max-w-40">
+                      <div className="min-w-0">
+                        <span className="block truncate">
+                          {movement.locationName}
+                        </span>
+                      </div>
+                    </TableCell>
+                    <TableCell>
+                      <MovementTypeBadge
+                        type={movement.type}
+                        direction={movement.direction}
+                        reversed={movement.reversed}
+                        isReversal={movement.relatedMovementId !== null}
+                      />
+                    </TableCell>
+                    <TableCell>
+                      <OriginBadge origin={movement.origin} />
+                    </TableCell>
+                    <TableCell className="text-right">
+                      {movement.direction === 1 ? "+" : "−"}
+                      {formatQuantity(movement.quantity)}
+                    </TableCell>
+                    <TableCell className="text-right">
+                      {formatCurrency(movement.unitCost)}
+                    </TableCell>
+                    <TableCell className="text-right">
+                      {formatCurrency(movement.totalCost)}
+                    </TableCell>
+                    <TableCell className="text-right">
+                      {movement.balanceQuantity != null
+                        ? formatQuantity(movement.balanceQuantity)
+                        : "—"}
+                    </TableCell>
+                    <TableCell>
+                      <div className="flex justify-end">
+                        {canReverse(movement) && (
+                          <Button
+                            variant="ghost"
+                            size="icon-sm"
+                            aria-label="Estornar"
+                            onClick={() => {
+                              setReversing(movement)
+                              setReverseReason("")
+                            }}
+                          >
+                            <RotateCcwIcon />
+                          </Button>
+                        )}
+                      </div>
+                    </TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+          </div>
+
+          <ul className="flex flex-col gap-2 xl:hidden">
+            {movements.items.map((movement) => (
+              <li
+                key={movement.id}
+                className="flex flex-col gap-3 rounded-xl bg-card p-3 ring-1 ring-foreground/10"
+              >
+                <div className="flex items-start justify-between gap-2">
+                  <div className="flex min-w-0 flex-col gap-1">
+                    <span className="truncate font-medium">
+                      {movement.productName}
+                    </span>
+                    <span className="truncate text-xs text-muted-foreground">
+                      {movement.sku}
+                      {movement.attributes !== "—"
+                        ? ` · ${movement.attributes}`
+                        : ""}
+                    </span>
+                    <span className="truncate text-xs text-muted-foreground">
+                      {formatDateTime(movement.movementDate)}
+                    </span>
+                  </div>
+                  <div className="flex shrink-0 flex-col items-end gap-1">
                     <MovementTypeBadge
                       type={movement.type}
                       direction={movement.direction}
                       reversed={movement.reversed}
                       isReversal={movement.relatedMovementId !== null}
                     />
-                  </TableCell>
-                  <TableCell>
                     <OriginBadge origin={movement.origin} />
-                  </TableCell>
-                  <TableCell className="text-right">
-                    {movement.direction === 1 ? "+" : "−"}
-                    {formatQuantity(movement.quantity)}
-                  </TableCell>
-                  <TableCell className="text-right">
-                    {formatCurrency(movement.unitCost)}
-                  </TableCell>
-                  <TableCell className="text-right">
-                    {formatCurrency(movement.totalCost)}
-                  </TableCell>
-                  <TableCell className="text-right">
-                    {movement.balanceQuantity != null
-                      ? formatQuantity(movement.balanceQuantity)
-                      : "—"}
-                  </TableCell>
-                  <TableCell>
-                    <div className="flex justify-end">
-                      {canReverse(movement) && (
-                        <Button
-                          variant="ghost"
-                          size="icon-sm"
-                          aria-label="Estornar"
-                          onClick={() => {
-                            setReversing(movement)
-                            setReverseReason("")
-                          }}
-                        >
-                          <RotateCcwIcon />
-                        </Button>
-                      )}
-                    </div>
-                  </TableCell>
-                </TableRow>
-              ))}
-            </TableBody>
-          </Table>
+                  </div>
+                </div>
+
+                <div className="flex items-center gap-2 text-sm">
+                  <span className="text-xs text-muted-foreground">Local</span>
+                  <span className="min-w-0 truncate font-medium">
+                    {movement.locationName}
+                  </span>
+                </div>
+
+                <div className="grid grid-cols-2 gap-x-3 gap-y-2 border-t border-border/60 pt-3 text-sm">
+                  <div className="flex min-w-0 flex-col gap-0.5">
+                    <span className="text-xs text-muted-foreground">
+                      Quantidade
+                    </span>
+                    <span className="truncate font-medium">
+                      {movement.direction === 1 ? "+" : "−"}
+                      {formatQuantity(movement.quantity)}
+                    </span>
+                  </div>
+                  <div className="flex min-w-0 flex-col gap-0.5">
+                    <span className="text-xs text-muted-foreground">
+                      Custo unitário
+                    </span>
+                    <span className="truncate font-medium">
+                      {formatCurrency(movement.unitCost)}
+                    </span>
+                  </div>
+                  <div className="flex min-w-0 flex-col gap-0.5">
+                    <span className="text-xs text-muted-foreground">Valor</span>
+                    <span className="truncate font-medium">
+                      {formatCurrency(movement.totalCost)}
+                    </span>
+                  </div>
+                  <div className="flex min-w-0 flex-col gap-0.5">
+                    <span className="text-xs text-muted-foreground">Saldo</span>
+                    <span className="truncate font-medium">
+                      {movement.balanceQuantity != null
+                        ? formatQuantity(movement.balanceQuantity)
+                        : "—"}
+                    </span>
+                  </div>
+                </div>
+
+                {canReverse(movement) && (
+                  <div className="flex border-t border-border/60 pt-2">
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      className="flex-1"
+                      onClick={() => {
+                        setReversing(movement)
+                        setReverseReason("")
+                      }}
+                    >
+                      <RotateCcwIcon data-icon="inline-start" />
+                      Estornar
+                    </Button>
+                  </div>
+                )}
+              </li>
+            ))}
+          </ul>
 
           <Pagination>
             <PaginationContent>

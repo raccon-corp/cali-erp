@@ -3,7 +3,6 @@ import * as React from "react"
 import { useSearchParams } from "react-router-dom"
 
 import { PageHeader } from "@/components/page-header"
-import { Alert, AlertAction, AlertDescription, AlertTitle } from "@/components/ui/alert"
 import { Button } from "@/components/ui/button"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { StockLocationsDialog } from "@/modules/inventory/components/stock-locations-dialog"
@@ -14,6 +13,7 @@ import { StockReservationsTab } from "@/modules/inventory/components/stock-reser
 import { StockSummaryCards } from "@/modules/inventory/components/stock-summary-cards"
 import { StockTransferDialog } from "@/modules/inventory/components/stock-transfer-dialog"
 import { StockTransfersTab } from "@/modules/inventory/components/stock-transfers-tab"
+import { useBelowMinimumToast } from "@/modules/inventory/hooks/use-below-minimum-toast"
 import { useStockLocations } from "@/modules/inventory/hooks/use-stock-locations"
 import { useStockPositions } from "@/modules/inventory/hooks/use-stock-positions"
 import { useStockSummary } from "@/modules/inventory/hooks/use-stock-summary"
@@ -23,7 +23,6 @@ import type { StockVariantSearchResult } from "@/modules/inventory/schemas/stock
 import {
   ArrowRightLeftIcon,
   PackagePlusIcon,
-  TriangleAlertIcon,
   WarehouseIcon,
 } from "lucide-react"
 
@@ -106,6 +105,8 @@ export function InventoryPage() {
     setTab("posicao")
   }
 
+  useBelowMinimumToast(summary?.belowMinimumCount, showBelowMinimum)
+
   return (
     <div className="flex flex-col gap-6">
       <PageHeader
@@ -133,22 +134,6 @@ export function InventoryPage() {
         summary={summary}
         onBelowMinimumClick={showBelowMinimum}
       />
-
-      {summary && summary.belowMinimumCount > 0 && (
-        <Alert>
-          <TriangleAlertIcon />
-          <AlertTitle>Estoque abaixo do mínimo</AlertTitle>
-          <AlertDescription>
-            {summary.belowMinimumCount} posição(ões) abaixo do estoque mínimo
-            configurado.
-          </AlertDescription>
-          <AlertAction>
-            <Button size="sm" variant="outline" onClick={showBelowMinimum}>
-              Ver
-            </Button>
-          </AlertAction>
-        </Alert>
-      )}
 
       <Tabs
         value={tab}

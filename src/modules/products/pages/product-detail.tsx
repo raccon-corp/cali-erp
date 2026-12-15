@@ -149,7 +149,7 @@ export function ProductDetailPage() {
               className="size-14 rounded-lg object-cover ring-1 ring-foreground/10"
             />
           ) : (
-            <div className="flex size-14 items-center justify-center bg-muted text-muted-foreground">
+            <div className="flex size-14 items-center justify-center rounded-lg bg-muted text-muted-foreground">
               <ImageIcon className="size-6" />
             </div>
           )}

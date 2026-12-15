@@ -60,7 +60,7 @@ function ProductThumbnail({ url, name }: { url: string | null; name: string }) {
   }
 
   return (
-    <div className="flex size-12 shrink-0 items-center justify-center bg-muted text-muted-foreground">
+    <div className="flex size-12 shrink-0 items-center justify-center rounded-lg bg-muted text-muted-foreground">
       <ImageIcon className="size-5" />
     </div>
   )

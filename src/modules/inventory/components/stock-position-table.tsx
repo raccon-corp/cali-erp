@@ -33,8 +33,8 @@ export function StockPositionTable({
 }: StockPositionTableProps) {
   return (
     <>
-      <div className="hidden md:block">
-        <Table>
+      <div className="hidden xl:block">
+        <Table className="[&_th]:px-2 [&_td]:px-2">
           <TableHeader>
             <TableRow>
               <TableHead>Produto</TableHead>
@@ -52,23 +52,27 @@ export function StockPositionTable({
           <TableBody>
             {items.map((position) => (
               <TableRow key={position.id}>
-                <TableCell>
-                  <div className="flex flex-col">
-                    <span className="font-medium">{position.productName}</span>
-                    <span className="text-xs text-muted-foreground">
+                <TableCell className="max-w-48">
+                  <div className="flex min-w-0 flex-col">
+                    <span className="truncate font-medium">
+                      {position.productName}
+                    </span>
+                    <span className="truncate text-xs text-muted-foreground">
                       {position.productCode}
                     </span>
                   </div>
                 </TableCell>
-                <TableCell>
-                  <div className="flex flex-col">
-                    <span>{position.sku}</span>
-                    <span className="text-xs text-muted-foreground">
+                <TableCell className="max-w-40">
+                  <div className="flex min-w-0 flex-col">
+                    <span className="truncate">{position.sku}</span>
+                    <span className="truncate text-xs text-muted-foreground">
                       {position.attributes}
                     </span>
                   </div>
                 </TableCell>
-                <TableCell>{position.locationName}</TableCell>
+                <TableCell className="max-w-40">
+                  <span className="block truncate">{position.locationName}</span>
+                </TableCell>
                 <TableCell className="text-right">
                   {formatQuantity(position.quantity)}
                 </TableCell>
@@ -127,7 +131,7 @@ export function StockPositionTable({
         </Table>
       </div>
 
-      <ul className="flex flex-col gap-2 md:hidden">
+      <ul className="flex flex-col gap-2 xl:hidden">
         {items.map((position) => (
           <li
             key={position.id}

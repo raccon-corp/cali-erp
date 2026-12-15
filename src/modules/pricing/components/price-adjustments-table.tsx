@@ -7,7 +7,6 @@ import type {
   PriceAdjustmentListItem,
 } from "@/modules/pricing/schemas/price-history"
 import { Badge } from "@/components/ui/badge"
-import { Button } from "@/components/ui/button"
 import {
   Dialog,
   DialogContent,
@@ -31,7 +30,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table"
-import { EyeIcon, SlidersHorizontalIcon } from "lucide-react"
+import { SlidersHorizontalIcon } from "lucide-react"
 
 const SCOPE_LABELS: Record<string, string> = {
   selected: "Selecionadas",
@@ -91,7 +90,7 @@ function AdjustmentItemsDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-2xl">
+      <DialogContent className="sm:max-w-4xl">
         <DialogHeader>
           <DialogTitle>Itens do reajuste</DialogTitle>
           <DialogDescription>{adjustment?.description}</DialogDescription>
@@ -151,9 +150,9 @@ export function PriceAdjustmentsTable() {
 
   if (loading) {
     return (
-      <div className="flex flex-col gap-2">
+      <div className="flex flex-col gap-3">
         {Array.from({ length: 4 }).map((_, index) => (
-          <Skeleton key={index} className="h-12 w-full" />
+          <Skeleton key={index} className="h-14 w-full" />
         ))}
       </div>
     )
@@ -177,54 +176,42 @@ export function PriceAdjustmentsTable() {
 
   return (
     <>
-      <Table>
-        <TableHeader>
-          <TableRow>
-            <TableHead>Data</TableHead>
-            <TableHead>Descrição</TableHead>
-            <TableHead>Escopo</TableHead>
-            <TableHead>Modo</TableHead>
-            <TableHead>Valor</TableHead>
-            <TableHead>Itens</TableHead>
-            <TableHead className="text-right">Ações</TableHead>
-          </TableRow>
-        </TableHeader>
-        <TableBody>
-          {adjustments.map((adjustment) => (
-            <TableRow key={adjustment.id}>
-              <TableCell className="text-muted-foreground">
-                {formatDateTime(adjustment.createdAt)}
-              </TableCell>
-              <TableCell className="font-medium">
+      <ol className="flex flex-col">
+        {adjustments.map((adjustment) => (
+          <li
+            key={adjustment.id}
+            role="button"
+            tabIndex={0}
+            onClick={() => setDetail(adjustment)}
+            onKeyDown={(event) => {
+              if (event.key === "Enter" || event.key === " ") {
+                event.preventDefault()
+                setDetail(adjustment)
+              }
+            }}
+            className="relative flex cursor-pointer gap-4 border-l-2 border-primary/20 pb-6 pl-6 last:pb-0"
+          >
+            <span className="absolute top-1 -left-1 size-2 rounded-full bg-primary" />
+            <div className="flex flex-1 flex-col gap-1">
+              <div className="flex flex-wrap items-center gap-2">
+                <Badge variant="primary">Reajuste</Badge>
+                <span className="text-xs text-muted-foreground">
+                  {formatDateTime(adjustment.createdAt)}
+                </span>
+              </div>
+              <span className="text-sm font-medium">
                 {adjustment.description}
-              </TableCell>
-              <TableCell>
-                <Badge variant="secondary">
-                  {SCOPE_LABELS[adjustment.scope] ?? adjustment.scope}
-                </Badge>
-              </TableCell>
-              <TableCell>
+              </span>
+              <span className="text-sm text-muted-foreground">
+                {SCOPE_LABELS[adjustment.scope] ?? adjustment.scope} ·{" "}
                 {CALCULATION_LABELS[adjustment.calculationMode] ??
-                  adjustment.calculationMode}
-              </TableCell>
-              <TableCell>{formatValue(adjustment)}</TableCell>
-              <TableCell>{adjustment.itemsCount}</TableCell>
-              <TableCell>
-                <div className="flex items-center justify-end gap-1">
-                  <Button
-                    variant="ghost"
-                    size="icon-sm"
-                    aria-label="Ver itens"
-                    onClick={() => setDetail(adjustment)}
-                  >
-                    <EyeIcon />
-                  </Button>
-                </div>
-              </TableCell>
-            </TableRow>
-          ))}
-        </TableBody>
-      </Table>
+                  adjustment.calculationMode}{" "}
+                · {formatValue(adjustment)} · {adjustment.itemsCount} itens
+              </span>
+            </div>
+          </li>
+        ))}
+      </ol>
 
       <AdjustmentItemsDialog
         adjustment={detail}
