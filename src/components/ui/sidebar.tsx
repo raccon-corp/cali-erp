@@ -516,7 +516,7 @@ function SidebarMenuButton({
       {
         className: cn(
           sidebarMenuButtonVariants({ variant, size }),
-          isMobile && "h-12 gap-3 p-3 text-lg [&_svg]:size-6",
+          isMobile && "h-12 gap-3 p-3 text-md [&_svg]:size-4",
           className
         ),
       },

@@ -1,22 +1,89 @@
+import * as React from "react"
+
 import { Tabs as TabsPrimitive } from "@base-ui/react/tabs"
 import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "cn"
 
+import { useIsMobile } from "@/hooks/use-mobile"
+import {
+  Select,
+  SelectContent,
+  SelectGroup,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select"
+
+type TabsValue = TabsPrimitive.Root.Props["value"]
+type TabsEventDetails = Parameters<
+  NonNullable<TabsPrimitive.Root.Props["onValueChange"]>
+>[1]
+
+type TabsContextValue = {
+  value: TabsValue
+  isMobile: boolean
+  onChange: (value: TabsValue) => void
+}
+
+const TabsContext = React.createContext<TabsContextValue | null>(null)
+
 function Tabs({
   className,
   orientation = "horizontal",
+  value,
+  defaultValue,
+  onValueChange,
+  children,
   ...props
 }: TabsPrimitive.Root.Props) {
+  const isMobile = useIsMobile()
+  const [internalValue, setInternalValue] = React.useState<TabsValue>(defaultValue)
+
+  const currentValue = value !== undefined ? value : internalValue
+
+  const handleValueChange = React.useCallback(
+    (nextValue: TabsValue) => {
+      if (value === undefined) {
+        setInternalValue(nextValue)
+      }
+    },
+    [value],
+  )
+
+  const handleChange = React.useCallback(
+    (nextValue: TabsValue) => {
+      handleValueChange(nextValue)
+      onValueChange?.(nextValue, {} as TabsEventDetails)
+    },
+    [handleValueChange, onValueChange],
+  )
+
   return (
-    <TabsPrimitive.Root
-      data-slot="tabs"
-      data-orientation={orientation}
-      className={cn(
-        "group/tabs flex gap-2 data-horizontal:flex-col",
-        className
-      )}
-      {...props}
-    />
+    <TabsContext.Provider
+      value={{
+        value: currentValue,
+        isMobile,
+        onChange: handleChange,
+      }}
+    >
+      <TabsPrimitive.Root
+        data-slot="tabs"
+        data-orientation={orientation}
+        orientation={orientation}
+        value={currentValue}
+        onValueChange={(nextValue, eventDetails) => {
+          handleValueChange(nextValue)
+          onValueChange?.(nextValue, eventDetails)
+        }}
+        className={cn(
+          "group/tabs flex gap-2 data-horizontal:flex-col",
+          className
+        )}
+        {...props}
+      >
+        {children}
+      </TabsPrimitive.Root>
+    </TabsContext.Provider>
   )
 }
 
@@ -38,15 +105,67 @@ const tabsListVariants = cva(
 function TabsList({
   className,
   variant = "default",
+  children,
   ...props
 }: TabsPrimitive.List.Props & VariantProps<typeof tabsListVariants>) {
+  const context = React.useContext(TabsContext)
+
+  if (context?.isMobile) {
+    const options = React.Children.toArray(children).flatMap((child) => {
+      if (!React.isValidElement(child)) {
+        return []
+      }
+
+      const childValue = (child.props as { value?: TabsValue }).value
+
+      if (childValue == null) {
+        return []
+      }
+
+      const labelNode = (child.props as { children?: React.ReactNode }).children
+      const label =
+        typeof labelNode === "string" ? labelNode : String(childValue)
+
+      return [{ value: childValue, label }]
+    })
+
+    const items: Record<string, string> = {}
+
+    for (const option of options) {
+      items[String(option.value)] = option.label
+    }
+
+    return (
+      <Select
+        items={items}
+        value={context.value}
+        onValueChange={(nextValue) => context.onChange(nextValue)}
+      >
+        <SelectTrigger className="w-full mb-4 text-base font-normal">
+          <SelectValue />
+        </SelectTrigger>
+        <SelectContent>
+          <SelectGroup>
+            {options.map((option) => (
+              <SelectItem key={String(option.value)} value={String(option.value)}>
+                {option.label}
+              </SelectItem>
+            ))}
+          </SelectGroup>
+        </SelectContent>
+      </Select>
+    )
+  }
+
   return (
     <TabsPrimitive.List
       data-slot="tabs-list"
       data-variant={variant}
       className={cn(tabsListVariants({ variant }), className)}
       {...props}
-    />
+    >
+      {children}
+    </TabsPrimitive.List>
   )
 }
 
