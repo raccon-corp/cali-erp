@@ -39,11 +39,11 @@ export function StatCard({
             <Icon className="size-5" />
           </span>
         )}
-        <div className="flex min-w-0 flex-col gap-0.5">
+        <div className="flex min-w-0 flex-1 flex-col gap-0.5">
           <span className="text-xs font-semibold tracking-wider text-muted-foreground uppercase">
             {label}
           </span>
-          <span className="font-heading truncate text-2xl font-semibold">
+          <span className="font-heading break-words text-2xl leading-tight font-semibold">
             {value}
           </span>
         </div>

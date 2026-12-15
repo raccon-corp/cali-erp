@@ -143,6 +143,40 @@ function ToggleActiveAction({
   )
 }
 
+function ProductActions({
+  product,
+  onView,
+  onEdit,
+  onChanged,
+}: {
+  product: ProductListItem
+  onView: (id: string) => void
+  onEdit: (id: string) => void
+  onChanged: () => void
+}) {
+  return (
+    <div className="flex items-center justify-end gap-1">
+      <Button
+        variant="ghost"
+        size="icon-sm"
+        aria-label="Ver"
+        onClick={() => onView(product.id)}
+      >
+        <EyeIcon />
+      </Button>
+      <Button
+        variant="ghost"
+        size="icon-sm"
+        aria-label="Editar"
+        onClick={() => onEdit(product.id)}
+      >
+        <PencilIcon />
+      </Button>
+      <ToggleActiveAction product={product} onChanged={onChanged} />
+    </div>
+  )
+}
+
 export function ProductTable({
   items,
   onView,
@@ -150,75 +184,131 @@ export function ProductTable({
   onChanged,
 }: ProductTableProps) {
   return (
-    <Table>
-      <TableHeader>
-        <TableRow>
-          <TableHead>Produto</TableHead>
-          <TableHead>Categoria</TableHead>
-          <TableHead>Variações</TableHead>
-          <TableHead>Preço</TableHead>
-          <TableHead>Estoque</TableHead>
-          <TableHead>Status</TableHead>
-          <TableHead className="text-right">Ações</TableHead>
-        </TableRow>
-      </TableHeader>
-      <TableBody>
+    <>
+      <div className="hidden md:block">
+        <Table>
+          <TableHeader>
+            <TableRow>
+              <TableHead>Produto</TableHead>
+              <TableHead>Categoria</TableHead>
+              <TableHead>Variações</TableHead>
+              <TableHead>Preço</TableHead>
+              <TableHead>Estoque</TableHead>
+              <TableHead>Status</TableHead>
+              <TableHead className="text-right">Ações</TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            {items.map((product) => (
+              <TableRow key={product.id}>
+                <TableCell>
+                  <div className="flex items-center gap-3">
+                    <ProductThumbnail
+                      url={product.primaryImageUrl}
+                      name={product.name}
+                    />
+                    <div className="flex min-w-0 flex-col">
+                      <span className="truncate font-medium">
+                        {product.name}
+                      </span>
+                      <span className="truncate text-xs text-muted-foreground">
+                        {product.code}
+                      </span>
+                    </div>
+                  </div>
+                </TableCell>
+                <TableCell>{product.categoryName ?? "—"}</TableCell>
+                <TableCell>{formatQuantity(product.variantsCount)}</TableCell>
+                <TableCell className="font-medium text-primary">
+                  {formatPriceRange(product.minPrice, product.maxPrice)}
+                </TableCell>
+                <TableCell>
+                  <div className="flex items-center gap-2">
+                    <span>{formatQuantity(product.totalStock)}</span>
+                    {product.belowMinimum && (
+                      <Badge variant="warning">Abaixo do mínimo</Badge>
+                    )}
+                  </div>
+                </TableCell>
+                <TableCell>
+                  <ProductStatusBadge isActive={product.isActive} />
+                </TableCell>
+                <TableCell>
+                  <ProductActions
+                    product={product}
+                    onView={onView}
+                    onEdit={onEdit}
+                    onChanged={onChanged}
+                  />
+                </TableCell>
+              </TableRow>
+            ))}
+          </TableBody>
+        </Table>
+      </div>
+
+      <ul className="flex flex-col gap-2 md:hidden">
         {items.map((product) => (
-          <TableRow key={product.id}>
-            <TableCell>
-              <div className="flex items-center gap-3">
-                <ProductThumbnail
-                  url={product.primaryImageUrl}
-                  name={product.name}
-                />
-                <div className="flex min-w-0 flex-col">
-                  <span className="truncate font-medium">{product.name}</span>
-                  <span className="truncate text-xs text-muted-foreground">
-                    {product.code}
+          <li
+            key={product.id}
+            className="flex flex-col gap-3 rounded-xl bg-card p-3 ring-1 ring-foreground/10"
+          >
+            <div className="flex items-start gap-3">
+              <ProductThumbnail
+                url={product.primaryImageUrl}
+                name={product.name}
+              />
+              <div className="flex min-w-0 flex-1 flex-col gap-1">
+                <div className="flex items-start justify-between gap-2">
+                  <span className="min-w-0 truncate font-medium">
+                    {product.name}
                   </span>
+                  <ProductStatusBadge isActive={product.isActive} />
                 </div>
+                <span className="truncate text-xs text-muted-foreground">
+                  {product.code}
+                </span>
+                <span className="truncate text-xs text-muted-foreground">
+                  {product.categoryName ?? "Sem categoria"}
+                </span>
               </div>
-            </TableCell>
-            <TableCell>{product.categoryName ?? "—"}</TableCell>
-            <TableCell>{formatQuantity(product.variantsCount)}</TableCell>
-            <TableCell className="font-medium text-primary">
-              {formatPriceRange(product.minPrice, product.maxPrice)}
-            </TableCell>
-            <TableCell>
-              <div className="flex items-center gap-2">
-                <span>{formatQuantity(product.totalStock)}</span>
-                {product.belowMinimum && (
-                  <Badge variant="warning">Abaixo do mínimo</Badge>
-                )}
+            </div>
+
+            <div className="grid grid-cols-3 gap-2 border-t border-border/60 pt-3 text-sm">
+              <div className="flex min-w-0 flex-col gap-0.5">
+                <span className="text-xs text-muted-foreground">Variações</span>
+                <span className="truncate font-medium">
+                  {formatQuantity(product.variantsCount)}
+                </span>
               </div>
-            </TableCell>
-            <TableCell>
-              <ProductStatusBadge isActive={product.isActive} />
-            </TableCell>
-            <TableCell>
-              <div className="flex items-center justify-end gap-1">
-                <Button
-                  variant="ghost"
-                  size="icon-sm"
-                  aria-label="Ver"
-                  onClick={() => onView(product.id)}
-                >
-                  <EyeIcon />
-                </Button>
-                <Button
-                  variant="ghost"
-                  size="icon-sm"
-                  aria-label="Editar"
-                  onClick={() => onEdit(product.id)}
-                >
-                  <PencilIcon />
-                </Button>
-                <ToggleActiveAction product={product} onChanged={onChanged} />
+              <div className="flex min-w-0 flex-col gap-0.5">
+                <span className="text-xs text-muted-foreground">Preço</span>
+                <span className="truncate font-medium text-primary">
+                  {formatPriceRange(product.minPrice, product.maxPrice)}
+                </span>
               </div>
-            </TableCell>
-          </TableRow>
+              <div className="flex min-w-0 flex-col gap-0.5">
+                <span className="text-xs text-muted-foreground">Estoque</span>
+                <span className="flex items-center gap-1.5 font-medium">
+                  <span className="truncate">
+                    {formatQuantity(product.totalStock)}
+                  </span>
+                  {product.belowMinimum && (
+                    <Badge variant="warning">Mín.</Badge>
+                  )}
+                </span>
+              </div>
+            </div>
+
+            <ProductActions
+              product={product}
+              onView={onView}
+              onEdit={onEdit}
+              onChanged={onChanged}
+            />
+          </li>
         ))}
-      </TableBody>
-    </Table>
+      </ul>
+    </>
   )
 }

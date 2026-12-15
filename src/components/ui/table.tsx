@@ -12,7 +12,7 @@ function Table({
     <div
       data-slot="table-container"
       className={cn(
-        "relative w-full max-h-[60vh] overflow-auto rounded-xl bg-card ring-1 ring-foreground/10",
+        "relative w-full overflow-x-auto overscroll-x-contain rounded-xl bg-card ring-1 ring-foreground/10 md:max-h-[60vh] md:overflow-y-auto",
         containerClassName
       )}
     >

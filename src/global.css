@@ -141,11 +141,13 @@
     }
   body {
     @apply bg-background text-foreground;
+    overflow-x: clip;
     }
   button:not(:disabled), [role="button"]:not(:disabled) {
     cursor: pointer;
     }
   html {
     @apply font-sans;
+    -webkit-text-size-adjust: 100%;
     }
 }

@@ -278,7 +278,7 @@ export function PricingForm({
       <div className="grid grid-cols-1 gap-x-6 gap-y-5 md:grid-cols-2">
         <Field>
           <FieldLabel>Preço de venda</FieldLabel>
-          <div className="flex gap-2">
+          <div className="flex flex-col gap-2 sm:flex-row">
             <CurrencyInput
               value={salePrice}
               onValueChange={setSalePrice}
@@ -320,7 +320,11 @@ export function PricingForm({
       )}
 
       <div className="flex justify-end gap-2">
-        <Button disabled={submitting} onClick={() => void handleSubmit()}>
+        <Button
+          className="w-full sm:w-auto"
+          disabled={submitting}
+          onClick={() => void handleSubmit()}
+        >
           {submitting ? "Salvando…" : "Salvar preço"}
         </Button>
       </div>

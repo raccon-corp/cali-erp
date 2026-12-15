@@ -97,7 +97,7 @@ export function CategoriesPage() {
 
   return (
     <div className="flex flex-col gap-6">
-      <header className="flex items-center gap-3">
+      <header className="flex flex-wrap items-center gap-3">
         <Button
           variant="ghost"
           size="icon-sm"
@@ -106,10 +106,12 @@ export function CategoriesPage() {
         >
           <ArrowLeftIcon />
         </Button>
-        <h1 className="flex-1 border-l-4 border-primary pl-3 font-heading text-2xl font-semibold tracking-wider uppercase">
+        <h1 className="min-w-0 flex-1 border-l-4 border-primary pl-3 font-heading text-2xl font-semibold tracking-wider uppercase">
           Categorias
         </h1>
-        <Button onClick={openCreate}>Nova categoria</Button>
+        <Button className="w-full sm:w-auto" onClick={openCreate}>
+          Nova categoria
+        </Button>
       </header>
 
       {deleteError && (
@@ -157,63 +159,119 @@ export function CategoriesPage() {
           </EmptyHeader>
         </Empty>
       ) : (
-        <Table>
-          <TableHeader>
-            <TableRow>
-              <TableHead>Nome</TableHead>
-              <TableHead>Categoria pai</TableHead>
-              <TableHead>Produtos</TableHead>
-              <TableHead>Status</TableHead>
-              <TableHead className="text-right">Ações</TableHead>
-            </TableRow>
-          </TableHeader>
-          <TableBody>
-            {hierarchical.map(({ category, depth }) => (
-              <TableRow key={category.id}>
-                <TableCell>
+        <>
+        <div className="hidden md:block">
+          <Table>
+            <TableHeader>
+              <TableRow>
+                <TableHead>Nome</TableHead>
+                <TableHead>Categoria pai</TableHead>
+                <TableHead>Produtos</TableHead>
+                <TableHead>Status</TableHead>
+                <TableHead className="text-right">Ações</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {hierarchical.map(({ category, depth }) => (
+                <TableRow key={category.id}>
+                  <TableCell>
+                    <span
+                      className="font-medium"
+                      style={{ paddingLeft: `${depth * 1.5}rem` }}
+                    >
+                      {category.name}
+                    </span>
+                  </TableCell>
+                  <TableCell>
+                    {category.parentId
+                      ? (parentNameById.get(category.parentId) ?? "—")
+                      : "—"}
+                  </TableCell>
+                  <TableCell>
+                    <Badge variant="secondary">{category.productCount}</Badge>
+                  </TableCell>
+                  <TableCell>
+                    <ProductStatusBadge isActive={category.isActive} />
+                  </TableCell>
+                  <TableCell>
+                    <div className="flex items-center justify-end gap-1">
+                      <Button
+                        variant="ghost"
+                        size="icon-sm"
+                        aria-label="Editar"
+                        onClick={() => openEdit(category)}
+                      >
+                        <PencilIcon />
+                      </Button>
+
+                      <Button
+                        variant="ghost"
+                        size="icon-sm"
+                        aria-label="Excluir"
+                        onClick={() => setCategoryToDelete(category)}
+                      >
+                        <Trash2Icon />
+                      </Button>
+                    </div>
+                  </TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
+        </div>
+
+        <ul className="flex flex-col gap-2 md:hidden">
+          {hierarchical.map(({ category, depth }) => (
+            <li
+              key={category.id}
+              className="flex flex-col gap-3 rounded-xl bg-card p-3 ring-1 ring-foreground/10"
+            >
+              <div className="flex items-start justify-between gap-2">
+                <div className="flex min-w-0 flex-col gap-1">
                   <span
-                    className="font-medium"
-                    style={{ paddingLeft: `${depth * 1.5}rem` }}
+                    className="truncate font-medium"
+                    style={{ paddingLeft: `${Math.min(depth, 4) * 0.75}rem` }}
                   >
                     {category.name}
                   </span>
-                </TableCell>
-                <TableCell>
-                  {category.parentId
-                    ? (parentNameById.get(category.parentId) ?? "—")
-                    : "—"}
-                </TableCell>
-                <TableCell>
-                  <Badge variant="secondary">{category.productCount}</Badge>
-                </TableCell>
-                <TableCell>
-                  <ProductStatusBadge isActive={category.isActive} />
-                </TableCell>
-                <TableCell>
-                  <div className="flex items-center justify-end gap-1">
-                    <Button
-                      variant="ghost"
-                      size="icon-sm"
-                      aria-label="Editar"
-                      onClick={() => openEdit(category)}
-                    >
-                      <PencilIcon />
-                    </Button>
+                  <span className="truncate text-xs text-muted-foreground">
+                    {category.parentId
+                      ? (parentNameById.get(category.parentId) ??
+                        "Sem categoria pai")
+                      : "Categoria raiz"}
+                  </span>
+                </div>
+                <ProductStatusBadge isActive={category.isActive} />
+              </div>
 
-                    <Button
-                      variant="ghost"
-                      size="icon-sm"
-                      aria-label="Excluir"
-                      onClick={() => setCategoryToDelete(category)}
-                    >
-                      <Trash2Icon />
-                    </Button>
-                  </div>
-                </TableCell>
-              </TableRow>
-            ))}
-          </TableBody>
-        </Table>
+              <div className="flex items-center justify-between border-t border-border/60 pt-2">
+                <div className="flex items-center gap-2">
+                  <span className="text-xs text-muted-foreground">Produtos</span>
+                  <Badge variant="secondary">{category.productCount}</Badge>
+                </div>
+                <div className="flex items-center gap-1">
+                  <Button
+                    variant="ghost"
+                    size="icon-sm"
+                    aria-label="Editar"
+                    onClick={() => openEdit(category)}
+                  >
+                    <PencilIcon />
+                  </Button>
+                  <Button
+                    variant="ghost"
+                    size="icon-sm"
+                    aria-label="Excluir"
+                    onClick={() => setCategoryToDelete(category)}
+                  >
+                    <Trash2Icon />
+                  </Button>
+                </div>
+              </div>
+            </li>
+          ))}
+        </ul>
+        </>
       )}
 
       <AlertDialog
