@@ -34,7 +34,10 @@ export function StockPositionTable({
   return (
     <>
       <div className="hidden xl:block">
-        <Table className="[&_th]:px-2 [&_td]:px-2">
+        <Table
+          className="[&_th]:px-2 [&_td]:px-2"
+          containerClassName="md:max-h-[calc(60vh_-_130px)]"
+        >
           <TableHeader>
             <TableRow>
               <TableHead>Produto</TableHead>

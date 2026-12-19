@@ -305,7 +305,10 @@ export function StockMovementsTab({
       ) : (
         <>
           <div className="hidden xl:block">
-            <Table className="[&_th]:px-2 [&_td]:px-2">
+            <Table
+              className="[&_th]:px-2 [&_td]:px-2"
+              containerClassName="md:max-h-[calc(60vh_-_210px)]"
+            >
               <TableHeader>
                 <TableRow>
                   <TableHead>Data</TableHead>
