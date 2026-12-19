@@ -34,6 +34,8 @@ export const movementOriginSchema = z.enum([
   "inventory",
   "transfer",
   "manual",
+  "sale",
+  "sale_return",
 ])
 
 export type MovementOrigin = z.infer<typeof movementOriginSchema>

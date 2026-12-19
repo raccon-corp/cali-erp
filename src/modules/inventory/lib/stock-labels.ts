@@ -33,6 +33,8 @@ export const originLabels: Record<MovementOrigin, string> = {
   inventory: "Inventário",
   transfer: "Transferência",
   manual: "Manual",
+  sale: "Venda",
+  sale_return: "Devolução de venda",
 }
 
 export const transferStatusLabels: Record<string, string> = {
