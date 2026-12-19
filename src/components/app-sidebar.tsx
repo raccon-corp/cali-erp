@@ -18,10 +18,24 @@ import {
   ShoppingCartIcon,
   TagIcon,
   WarehouseIcon,
+  LayoutDashboardIcon,
+  ShoppingBagIcon,
+  GiftIcon,
+  WalletIcon,
+  UsersIcon,
+  ClipboardListIcon,
+  BarChart3Icon,
+  SettingsIcon,
+  ScrollTextIcon,
 } from "lucide-react"
 
 const data = {
   navMain: [
+    {
+      title: "Dashboard",
+      url: "/dashboard",
+      icon: <LayoutDashboardIcon />,
+    },
     {
       title: "Produtos",
       url: "/produtos",
@@ -41,6 +55,60 @@ const data = {
       title: "Compras",
       url: "/compras",
       icon: <ShoppingCartIcon />,
+    },
+    {
+      title: "Vendas",
+      url: "#",
+      icon: <ShoppingBagIcon />,
+      items: [
+        { title: "Vendas", url: "/vendas" },
+        { title: "PDV", url: "/vendas/pdv" },
+        { title: "Caixa", url: "/vendas/caixa" },
+      ],
+    },
+    {
+      title: "Kits e promoções",
+      url: "#",
+      icon: <GiftIcon />,
+      items: [
+        { title: "Kits", url: "/kits" },
+        { title: "Promoções", url: "/kits?tab=promocoes" },
+      ],
+    },
+    {
+      title: "Financeiro",
+      url: "#",
+      icon: <WalletIcon />,
+      items: [
+        { title: "Fluxo de caixa", url: "/financeiro" },
+        { title: "Contas a pagar", url: "/financeiro/contas-a-pagar" },
+        { title: "Contas a receber", url: "/financeiro/contas-a-receber" },
+      ],
+    },
+    {
+      title: "Clientes",
+      url: "/clientes",
+      icon: <UsersIcon />,
+    },
+    {
+      title: "Inventário",
+      url: "/inventario",
+      icon: <ClipboardListIcon />,
+    },
+    {
+      title: "Relatórios",
+      url: "/relatorios",
+      icon: <BarChart3Icon />,
+    },
+    {
+      title: "Configurações",
+      url: "/configuracoes",
+      icon: <SettingsIcon />,
+    },
+    {
+      title: "Auditoria",
+      url: "/auditoria",
+      icon: <ScrollTextIcon />,
     },
   ],
 }

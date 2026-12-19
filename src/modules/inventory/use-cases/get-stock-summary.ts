@@ -36,14 +36,25 @@ export class GetStockSummaryUseCase {
     let reservedQuantity = 0
     let belowMinimumCount = 0
 
+    const quantityByVariant = new Map<string, { quantity: number; minStock: number }>()
+
     for (const row of summaryResult.data) {
       totalQuantity += row.quantity
       totalValue += row.total_value
       reservedQuantity += row.reserved_quantity
 
       const min = row.product_variants?.min_stock ?? 0
+      const current = quantityByVariant.get(row.variant_id) ?? {
+        quantity: 0,
+        minStock: min,
+      }
 
-      if (min > 0 && row.quantity < min) {
+      current.quantity += row.quantity
+      quantityByVariant.set(row.variant_id, current)
+    }
+
+    for (const { quantity, minStock } of quantityByVariant.values()) {
+      if (minStock > 0 && roundQuantity(quantity) < minStock) {
         belowMinimumCount++
       }
     }

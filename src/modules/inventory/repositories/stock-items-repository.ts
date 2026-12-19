@@ -55,10 +55,22 @@ type PositionRow = StockItemRow & {
 }
 
 export type SummaryRow = {
+  variant_id: string
   quantity: number
   reserved_quantity: number
   total_value: number
   product_variants: { min_stock: number }
+}
+
+type VariantSummaryRow = {
+  id: string
+  min_stock: number
+  stock_items: { quantity: number }[]
+}
+
+export type VariantStockSummary = {
+  quantity: number
+  minStock: number
 }
 
 const POSITION_SELECT =
@@ -74,10 +86,15 @@ function joinAttributes(
   return [color, size, model].filter(Boolean).join(" · ") || "—"
 }
 
-function toStockPosition(row: PositionRow): StockPosition {
+function toStockPosition(
+  row: PositionRow,
+  variantTotalQuantity: number = row.quantity,
+): StockPosition {
   const variant = row.product_variants
   const product = variant.products
   const location = row.stock_locations
+
+  const totalQuantity = roundQuantity(variantTotalQuantity)
 
   return {
     id: row.id,
@@ -101,7 +118,7 @@ function toStockPosition(row: PositionRow): StockPosition {
     averageCost: row.average_cost,
     totalValue: row.total_value,
     minStock: variant.min_stock,
-    belowMinimum: variant.min_stock > 0 && row.quantity < variant.min_stock,
+    belowMinimum: variant.min_stock > 0 && totalQuantity < variant.min_stock,
     updatedAt: row.updated_at,
   }
 }
@@ -190,7 +207,21 @@ export class StockItemsRepository {
       .from("stock_items")
       .select(POSITION_SELECT, { count: "exact" })
 
-    if (resolved.ids) {
+    if (params.status === "below_min") {
+      const summaries = await this.loadVariantSummaries(
+        resolved.ids,
+        params.activeOnly,
+      )
+      const belowMinIds = Array.from(summaries.entries())
+        .filter(([, summary]) => summary.minStock > 0 && summary.quantity < summary.minStock)
+        .map(([variantId]) => variantId)
+
+      if (belowMinIds.length === 0) {
+        return { data: [], total: 0, error: null }
+      }
+
+      query = query.in("variant_id", belowMinIds)
+    } else if (resolved.ids) {
       query = query.in("variant_id", resolved.ids)
     }
 
@@ -212,11 +243,59 @@ export class StockItemsRepository {
 
     const rows = (data ?? []) as unknown as PositionRow[]
 
+    const pageVariantIds = Array.from(
+      new Set(rows.map((row) => row.variant_id)),
+    )
+    const pageSummaries = await this.loadVariantSummaries(pageVariantIds)
+
     return {
-      data: rows.map(toStockPosition),
+      data: rows.map((row) =>
+        toStockPosition(row, pageSummaries.get(row.variant_id)?.quantity),
+      ),
       total: count ?? 0,
       error,
     }
+  }
+
+  /**
+   * Agrega o saldo e o estoque mínimo por variação somando todos os locais.
+   * O estoque mínimo é uma configuração da variação, portanto a regra de
+   * "abaixo do mínimo" deve considerar o saldo consolidado e não cada linha
+   * de `stock_items` (variação × local) isoladamente.
+   */
+  async loadVariantSummaries(
+    variantIds: string[] | null,
+    activeOnly = false,
+  ): Promise<Map<string, VariantStockSummary>> {
+    let query = supabase
+      .from("product_variants")
+      .select("id, min_stock, stock_items(quantity)")
+
+    if (variantIds) {
+      query = query.in("id", variantIds)
+    }
+
+    if (activeOnly) {
+      query = query.eq("is_active", true)
+    }
+
+    const { data } = await query
+    const rows = (data ?? []) as unknown as VariantSummaryRow[]
+
+    const summaries = new Map<string, VariantStockSummary>()
+
+    for (const row of rows) {
+      const quantity = roundQuantity(
+        (row.stock_items ?? []).reduce((sum, item) => sum + item.quantity, 0),
+      )
+
+      summaries.set(row.id, {
+        quantity,
+        minStock: row.min_stock,
+      })
+    }
+
+    return summaries
   }
 
   async getSummaryRows(): Promise<{
@@ -225,7 +304,9 @@ export class StockItemsRepository {
   }> {
     const { data, error } = await supabase
       .from("stock_items")
-      .select("quantity, reserved_quantity, total_value, product_variants!inner(min_stock)")
+      .select(
+        "variant_id, quantity, reserved_quantity, total_value, product_variants!inner(min_stock)",
+      )
 
     return { data: (data ?? []) as unknown as SummaryRow[], error }
   }

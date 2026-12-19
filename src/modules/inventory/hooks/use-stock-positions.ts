@@ -20,8 +20,6 @@ const DEFAULT_FILTERS: StockPositionFilters = {
   pageSize: 20,
 }
 
-const BELOW_MINIMUM_FETCH_SIZE = 1000
-
 export function useStockPositions() {
   const listUseCase = React.useMemo(() => new ListStockPositionsUseCase(), [])
 
@@ -43,38 +41,6 @@ export function useStockPositions() {
     const requestId = ++requestIdRef.current
     setLoading(true)
     setError(null)
-
-    if (status === "below_min") {
-      const result = await listUseCase.execute({
-        search: debouncedSearch,
-        locationId,
-        categoryId,
-        status,
-        activeOnly,
-        page: 1,
-        pageSize: BELOW_MINIMUM_FETCH_SIZE,
-      })
-
-      if (requestId !== requestIdRef.current) {
-        return
-      }
-
-      if (result.error) {
-        setItems([])
-        setTotal(0)
-        setError(result.message)
-        setLoading(false)
-        return
-      }
-
-      const filtered = result.data.items.filter((item) => item.belowMinimum)
-      const start = (page - 1) * pageSize
-
-      setItems(filtered.slice(start, start + pageSize))
-      setTotal(filtered.length)
-      setLoading(false)
-      return
-    }
 
     const result = await listUseCase.execute({
       search: debouncedSearch,

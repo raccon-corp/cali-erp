@@ -1,0 +1,11 @@
+import * as XLSX from "xlsx"
+
+export function exportRowsToExcel(
+  rows: Array<Record<string, unknown>>,
+  filename: string,
+): void {
+  const sheet = XLSX.utils.json_to_sheet(rows)
+  const workbook = XLSX.utils.book_new()
+  XLSX.utils.book_append_sheet(workbook, sheet, "relatorio")
+  XLSX.writeFile(workbook, `${filename}.xlsx`)
+}
