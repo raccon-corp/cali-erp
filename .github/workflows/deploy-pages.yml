@@ -36,7 +36,7 @@ jobs:
           VITE_BASE: ${{ vars.VITE_BASE || format('/{0}/', github.event.repository.name) }}
           VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
           VITE_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.VITE_SUPABASE_PUBLISHABLE_KEY }}
-          VITE_SIGN_UP_ENABLED: "false"
+          VITE_SIGN_UP_ENABLED: "true"
           VITE_SIGN_UP_TOKEN: ${{ secrets.VITE_SIGN_UP_TOKEN }}
 
       - uses: actions/upload-pages-artifact@v5
